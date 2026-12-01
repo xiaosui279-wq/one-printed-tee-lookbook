@@ -183,14 +183,15 @@
 }
 .look-home-intro {min-height:calc(100svh - 64px - clamp(44px,8svh,94px));}
 #main .look-home-intro .look-page-name {margin-bottom:10px;}
-.look-intent {margin:0 0 clamp(21px,3.1svh,32px);color:#444;font-size:clamp(15px,1.22vw,18px);line-height:1.65;text-wrap:pretty;}
+.look-intent {max-width:42em;margin:0 0 clamp(21px,3.1svh,32px);color:#444;font-size:clamp(15px,1.22vw,18px);line-height:1.65;text-wrap:pretty;}
 .look-founder {max-width:36em;margin:clamp(24px,4svh,44px) 0 0;color:#505052;font-size:clamp(15px,1.08vw,17px);line-height:1.85;text-wrap:pretty;}
+.look-founder p {margin:0;}
+.look-founder p + p {margin-top:1em;}
+.look-founder .look-follow {margin-top:1.4em;color:#222;font-weight:600;}
 .look-founder + .look-editions-heading {margin-top:clamp(42px,6.4svh,74px);}
-.look-issue-story {margin:10px 0 0;color:#5c5c60;font-size:clamp(13px,1vw,15px);line-height:1.75;text-wrap:pretty;}
 .look-issue-controls button:active {transform:translateY(1px) scale(.96);}
 @media(max-width:700px) {
   .look-home-intro {min-height:calc(100svh - 54px - clamp(28px,5svh,44px));}
-  .look-issue-story {margin-top:6px;}
 }
 @media(hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:960px) {
   .look-home-intro .look-page-name,.look-home-intro .look-intent {width:min(100%,83svh);margin-inline:auto;}
@@ -545,21 +546,45 @@ function editionCard(c,scene,order){
  const controls=txt('div',undefined,'look-issue-controls'),number=txt('span',undefined,'look-issue-count'),notice=txt('span','','look-notice');
  controls.setAttribute('aria-label',c.name+' · 轮播控制');controls.setAttribute('role','group');notice.hidden=true;card.append(controls,notice);
  player({scene,region:card,media,controls,number,notice,order,period:c.name,slides:c.photos.map(page=>({c,page})),describe:({page})=>{open.setAttribute('aria-label','看'+c.name+'整期作品，'+caption(page));}});
- if(c.key==='pocket-field'){
-   card.append(txt('p','小时候放学，回家的路两边是田地和菜园。那些叫不出名字的野花野草，后来成了这一期的印花。','look-issue-story'));
- }
  return card;
+}
+const featuredPicks={
+ 'pear-and-orchid':['16-01','16-02','16-04','16-05','16-08'],
+ 'four-flowers':['01-01','01-02','01-03','01-05'],
+ 'one-plant':['02-01','02-02','02-08','02-11'],
+ 'freestyle':['03-01','03-02','03-03','03-05'],
+ 'summer-lotus':['04-01','04-04','04-06','04-07'],
+ 'powder-snow':['05-01','05-02','05-04','05-05']
+};
+function shuffle(items){
+ for(let i=items.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [items[i],items[j]]=[items[j],items[i]];
+ }
+ return items;
+}
+function featuredSlides(editions){
+ const slides=editions.slice(0,6).flatMap(c=>{
+  const picked=c.photos.filter(p=>featuredPicks[c.key]?.includes(p.id));
+  const selected=picked.length>=3?picked:c.photos.slice(0,4);
+  return selected.map(page=>({c,page}));
+ });
+ return shuffle(slides);
 }
 function home(){
  main.className='';
  const intro=txt('div',undefined,'look-home-intro');
  intro.append(txt('h1','好看，好穿，好搭。','look-page-name'),
-   txt('p','我想做一件原创印花 T 恤，让你第一眼就喜欢，第二天出门还想穿。','look-intent'));
+   txt('p','目标是做一件让大家想穿上身的原创印花T恤。印花丰富多样，我们做好版型和材质管理，确保上身好看、舒适，你只管选择。','look-intent'));
  scene=playbackScene();
- const slides=DATA.flatMap(c=>c.photos.map(page=>({c,page})))
-   .sort((a,b)=>(b.page.workTime||0)-(a.page.workTime||0));
+ const slides=featuredSlides(DATA);
  intro.append(filmstrip(slides,scene));
- main.append(intro,txt('p','我是个服装摄影师。每年夏天给自己挑 T 恤，图案喜欢，颜色也顺眼，穿上又觉得差点意思。挑来挑去，索性开始自己做。','look-founder'));
+ const founder=txt('div',undefined,'look-founder');
+ founder.append(
+  txt('p','我是一位服装摄影师。每年春夏选衣，最头疼的就是选印花T恤。印花T恤很多，但总是很难选到一件印花好看、版型合身、材质舒适，上身好看、好穿、好搭的印花T恤。我想解决这个问题，所以决定自己尝试做。'),
+  txt('p','曾经在大学时期，有过一瞬间的想法，就是把小时候记忆里田野边的各种野花野草做成印花，穿在身上。以前只是想想，现在我想把它实现出来。'),
+  txt('p','如果你也有相同的烦恼，请关注我的印花T恤。','look-follow'));
+ main.append(intro,founder);
  const heading=txt('header',undefined,'look-editions-heading');heading.id='editions';
  heading.append(txt('h2','每一期 Look'),txt('span',DATA.length+' 期','meta'));main.append(heading);
  const grid=txt('div',undefined,'look-editions');
