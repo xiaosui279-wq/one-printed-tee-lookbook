@@ -10,7 +10,7 @@
   --look-type:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC",sans-serif;
   font-family:var(--look-type);
 }
-#main:has(>.look-page-name) {
+#main:has(>.look-home-intro) {
   --home-gap:clamp(28px,3.3vw,58px);
   --hero-width:clamp(210px,min(23vw,39svh),330px);
   width:min(100%,calc(3 * var(--hero-width) + 2 * var(--home-gap)));
@@ -129,7 +129,7 @@
 }
 
 @media(max-width:860px){
-  #main:has(>.look-page-name) {width:min(88%,640px);--home-gap:clamp(24px,4.8vw,42px);}
+  #main:has(>.look-home-intro) {width:min(88%,640px);--home-gap:clamp(24px,4.8vw,42px);}
   .look-filmstrip {--film-columns:2;}
   .look-editions,.look-contact {grid-template-columns:repeat(2,minmax(0,1fr));}
   .look-editions {column-gap:clamp(42px,7vw,70px);}
@@ -139,7 +139,7 @@
   .look-editions-heading .meta,.look-issue .meta,.look-print .meta {font-size:12px;}
 }
 @media(max-width:550px){
-  #main:has(>.look-page-name) {width:min(82%,330px);--home-gap:23px;}
+  #main:has(>.look-home-intro) {width:min(82%,330px);--home-gap:23px;}
   .wrap:has(.look-page-name) {padding-top:clamp(35px,6svh,56px);}
   #main .look-page-name {font-size:clamp(26px,6.55vw,33px);margin-bottom:30px;}
   .look-filmstrip {--film-columns:1;}
@@ -155,7 +155,7 @@
   .wrap:has(.look-page-name) {
     padding:clamp(28px,5svh,44px) clamp(14px,4.6vw,26px) 72px;
   }
-  #main:has(>.look-page-name) {width:100%;}
+  #main:has(>.look-home-intro) {width:100%;}
   #main .look-page-name {font-size:clamp(28px,6.4vw,36px);margin-bottom:24px;}
   .look-filmstrip {--film-gap:clamp(8px,2.6vw,14px);}
   .look-film-tile {--film-photo:84cqi;}
@@ -178,8 +178,22 @@
   .look-issue-count {min-width:0;font-size:11px;padding:0 1px;}
 }
 @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:960px) {
-  #main:has(>.look-page-name) {max-width:620px;}
+  #main:has(>.look-home-intro) {max-width:620px;}
   .look-hero {width:min(100%,83svh);margin-inline:auto;}
+}
+.look-home-intro {min-height:calc(100svh - 64px - clamp(44px,8svh,94px));}
+#main .look-home-intro .look-page-name {margin-bottom:10px;}
+.look-intent {margin:0 0 clamp(21px,3.1svh,32px);color:#444;font-size:clamp(15px,1.22vw,18px);line-height:1.65;text-wrap:pretty;}
+.look-founder {max-width:36em;margin:clamp(24px,4svh,44px) 0 0;color:#505052;font-size:clamp(15px,1.08vw,17px);line-height:1.85;text-wrap:pretty;}
+.look-founder + .look-editions-heading {margin-top:clamp(42px,6.4svh,74px);}
+.look-issue-story {margin:10px 0 0;color:#5c5c60;font-size:clamp(13px,1vw,15px);line-height:1.75;text-wrap:pretty;}
+.look-issue-controls button:active {transform:translateY(1px) scale(.96);}
+@media(max-width:700px) {
+  .look-home-intro {min-height:calc(100svh - 54px - clamp(28px,5svh,44px));}
+  .look-issue-story {margin-top:6px;}
+}
+@media(hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:960px) {
+  .look-home-intro .look-page-name,.look-home-intro .look-intent {width:min(100%,83svh);margin-inline:auto;}
 }
 @media(prefers-reduced-motion:reduce){
   .look-filmstrip *,.look-print,.look-issue *,.look-print-image {animation:none!important;transition:none!important;}
@@ -299,7 +313,7 @@ const MEDIA={};
       // An isolated transparent group sums the two opacities to one throughout the dissolve.
       media.style.isolation='isolate';media.style.backgroundColor='transparent';
       prior.style.mixBlendMode='plus-lighter';incoming.style.mixBlendMode='plus-lighter';
-      const timing={duration:220,easing:'ease-in-out',fill:'both'};
+      const timing={duration:320,easing:'ease-in-out',fill:'both'};
       const out=prior.animate([{opacity:1},{opacity:0}],timing);
       const into=incoming.animate([{opacity:0},{opacity:1}],timing);
       finishFade=()=>{
@@ -365,7 +379,7 @@ const MEDIA={};
     label(previous,'上一张 Look');label(next,'下一张 Look');
     controls.append(previous,play,next);controls.hidden=count<2;
 
-    let active=true,visible=false,paused=scene.motion.matches;
+    let active=true,visible=false,paused=scene.motion.matches,hovered=false;
     let position=0,stride=0,slots=0,start=null,current=null;
     const pad=count>1?1:0;
     let frame=0,last=0,holdUntil=0,tween=null,drag=null,ignoreClickUntil=0;
@@ -425,28 +439,36 @@ const MEDIA={};
       const elapsed=last?Math.min(time-last,64):0;
       last=time;
       if(tween){
-        const t=Math.min(1,(time-tween.start)/345);
+        const t=Math.min(1,(time-tween.start)/tween.duration);
         position=tween.from+(tween.to-tween.from)*(1-Math.pow(1-t,3));
-        if(t===1)tween=null;
-      }else if(!paused&&!drag&&time>=holdUntil&&count>1&&stride){
+        if(t===1){
+          holdUntil=Math.max(holdUntil,time+tween.hold);
+          tween=null;
+        }
+      }else if(!paused&&!hovered&&!drag&&time>=holdUntil&&count>1&&stride){
         position+=elapsed*(window.innerWidth<=680?27:36)/(1000*stride);
       }
       draw();
-      if(tween||(!paused&&!drag&&count>1))queue();
+      if(tween||(!paused&&!hovered&&!drag&&count>1))queue();
     }
     function setPaused(value){
       paused=value;play.dataset.paused=String(value);label(play,value?'继续滚动':'暂停滚动');
       if(value)tween=null;
       last=0;queue();
     }
+    function settle(to,duration,hold){
+      if(scene.motion.matches){
+        tween=null;position=to;holdUntil=performance.now()+hold;draw();
+      }else{
+        tween={from:position,to,start:performance.now(),duration,hold};
+      }
+      queue();
+    }
     function turn(direction){
       if(count<2)return;
       const from=tween?tween.to:position;
       const to=direction>0?Math.floor(from+.015)+1:Math.ceil(from-.015)-1;
-      holdUntil=performance.now()+1800;
-      if(scene.motion.matches){tween=null;position=to;draw();}
-      else tween={from:position,to,start:performance.now()};
-      queue();
+      settle(to,345,1455);
     }
     region.addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -456,8 +478,16 @@ const MEDIA={};
         e.preventDefault();setPaused(!paused);
       }
     });
+    viewport.addEventListener('pointerenter',e=>{
+      if(e.pointerType==='mouse'){hovered=true;last=0;}
+    });
+    viewport.addEventListener('pointerleave',e=>{
+      if(e.pointerType==='mouse'){hovered=false;last=0;queue();}
+    });
     viewport.addEventListener('pointerdown',e=>{
-      if(e.isPrimary&&e.button===0){tween=null;drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:position,moved:false};}
+      if(!e.isPrimary||e.button!==0)return;
+      ignoreClickUntil=0;tween=null;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:position,moved:false};
     });
     viewport.addEventListener('pointermove',e=>{
       if(!drag||e.pointerId!==drag.id||count<2)return;
@@ -470,7 +500,10 @@ const MEDIA={};
     });
     function release(e){
       if(!drag||e.pointerId!==drag.id)return;
-      if(drag.moved){ignoreClickUntil=performance.now()+450;holdUntil=performance.now()+1200;}
+      if(drag.moved){
+        ignoreClickUntil=performance.now()+450;
+        settle(Math.round(position),240,2000);
+      }
       drag=null;last=0;queue();
     }
     window.addEventListener('pointerup',release);
@@ -512,15 +545,21 @@ function editionCard(c,scene,order){
  const controls=txt('div',undefined,'look-issue-controls'),number=txt('span',undefined,'look-issue-count'),notice=txt('span','','look-notice');
  controls.setAttribute('aria-label',c.name+' · 轮播控制');controls.setAttribute('role','group');notice.hidden=true;card.append(controls,notice);
  player({scene,region:card,media,controls,number,notice,order,period:c.name,slides:c.photos.map(page=>({c,page})),describe:({page})=>{open.setAttribute('aria-label','看'+c.name+'整期作品，'+caption(page));}});
+ if(c.key==='pocket-field'){
+   card.append(txt('p','小时候放学，回家的路两边是田地和菜园。那些叫不出名字的野花野草，后来成了这一期的印花。','look-issue-story'));
+ }
  return card;
 }
 function home(){
  main.className='';
- main.append(txt('h1','好看，好穿，好搭。','look-page-name'));
+ const intro=txt('div',undefined,'look-home-intro');
+ intro.append(txt('h1','好看，好穿，好搭。','look-page-name'),
+   txt('p','我想做一件原创印花 T 恤，让你第一眼就喜欢，第二天出门还想穿。','look-intent'));
  scene=playbackScene();
  const slides=[];
  for(let n=0;n<Math.max(...DATA.map(c=>c.photos.length));n++)for(const c of DATA)if(c.photos[n])slides.push({c,page:c.photos[n]});
- main.append(filmstrip(slides,scene));
+ intro.append(filmstrip(slides,scene));
+ main.append(intro,txt('p','我是个服装摄影师。每年夏天给自己挑 T 恤，图案喜欢，颜色也顺眼，穿上又觉得差点意思。挑来挑去，索性开始自己做。','look-founder'));
  const heading=txt('header',undefined,'look-editions-heading');heading.id='editions';
  heading.append(txt('h2','每一期 Look'),txt('span',DATA.length+' 期','meta'));main.append(heading);
  const grid=txt('div',undefined,'look-editions');
