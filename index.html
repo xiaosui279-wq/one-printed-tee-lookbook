@@ -150,6 +150,37 @@
   .look-issue {width:88%;justify-self:center;}
   .look-issue-image {aspect-ratio:3/4;}
 }
+/* The phone home keeps the next Look in view and its issue controls under the photographs. */
+@media (max-width:700px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:960px) {
+  .wrap:has(.look-page-name) {
+    padding:clamp(28px,5svh,44px) clamp(14px,4.6vw,26px) 72px;
+  }
+  #main:has(>.look-page-name) {width:100%;}
+  #main .look-page-name {font-size:clamp(28px,6.4vw,36px);margin-bottom:24px;}
+  .look-filmstrip {--film-gap:clamp(8px,2.6vw,14px);}
+  .look-film-tile {--film-photo:84cqi;}
+  .look-film-caption {margin-top:8px;}
+  .look-film-footer {padding-top:2px;}
+  .look-editions-heading {margin:clamp(40px,6.8svh,64px) 0 20px;}
+  .look-editions {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(26px,6vw,40px) clamp(12px,3.6vw,20px);
+  }
+  .look-issue {width:100%;justify-self:stretch;}
+  .look-issue-copy {display:block;padding:10px 0 0;}
+  .look-issue-copy strong {font-size:clamp(15px,3.75vw,18px);line-height:1.4;}
+  .look-issue-copy .meta {display:block;margin-top:3px;font-size:12px;}
+  .look-issue-controls {
+    display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr) minmax(0,1fr);
+    align-items:center;margin-top:2px;
+  }
+  .look-issue-controls button,.look-issue-controls .look-issue-play {width:100%;height:44px;margin:0;}
+  .look-issue-count {min-width:0;font-size:11px;padding:0 1px;}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:960px) {
+  #main:has(>.look-page-name) {max-width:620px;}
+  .look-hero {width:min(100%,83svh);margin-inline:auto;}
+}
 @media(prefers-reduced-motion:reduce){
   .look-filmstrip *,.look-print,.look-issue *,.look-print-image {animation:none!important;transition:none!important;}
   .look-print:hover,.look-filmstrip .look-controls button:active,.look-print:active,
