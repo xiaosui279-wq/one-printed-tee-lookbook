@@ -616,7 +616,7 @@ function home(){
  const story=txt('div',undefined,'look-story');
  story.append(
   txt('p','曾经在大学时期，有过一瞬间的想法，就是把小时候记忆里田野边的各种野花野草做成印花，穿在身上。','look-editorial-copy'),
-  txt('p','以前只是想想，\n现在我想把它实现出来。','look-highlight'));
+  txt('p','以前只是想想，\n现在我想把它\n实现出来。','look-highlight'));
  const pocketIndex=DATA.findIndex(c=>c.key==='pocket-field');
  DATA.forEach((c,i)=>{
   grid.append(editionCard(c,scene,i));
