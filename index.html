@@ -404,15 +404,15 @@ const MEDIA={};
     controls.append(previous,play,next);controls.hidden=count<2;
 
     let active=true,visible=false,paused=scene.motion.matches,hovered=false;
-    let position=0,stride=0,slots=0,start=null,current=null;
+    let position=0,stride=0,slots=0,start=null,current=null,visibleSpan=0,requestedEnd=null;
     const pad=count>1?1:0;
     let frame=0,last=0,holdUntil=0,tween=null,drag=null,ignoreClickUntil=0;
     const editionURL=albumURL;
-    function makeTile(index,priority='low',load=true){
+    function makeTile(index){
       const {c,page}=slides[wrap(index)],title=caption(page);
       const link=txt('a',undefined,'look-film-tile');
       link.href=editionURL(c);link.tabIndex=-1;link.draggable=false;
-      const image=thumbnail(page,{sizes:HERO_SIZES,priority,load});image.draggable=false;
+      const image=thumbnail(page,{load:false});image.draggable=false;
       const captionLine=txt('span',c.name,'look-film-caption');
       if(page.code)captionLine.append(txt('small',page.code));
       link.title=c.name+' · '+title;
@@ -420,20 +420,36 @@ const MEDIA={};
       link.append(image,captionLine);
       return link;
     }
+    const endOfView=at=>Math.ceil(at+visibleSpan-1e-6);
+    function requestTile(index,priority){
+      const im=track.children[index-start]?.querySelector('img');
+      if(im&&!im.hasAttribute('src'))loadThumbnail(im,slides[wrap(index)].page,{sizes:HERO_SIZES,priority});
+    }
+    function requestView(at){
+      const first=Math.floor(at),end=endOfView(at);
+      for(let i=first;i<end;i++)requestTile(i,i===first?'high':'auto');
+    }
+    function warmNext(){
+      if(!active||!visible||start===null||count<2)return;
+      const leading=track.children[Math.floor(position)-start]?.querySelector('img');
+      if(leading?.complete&&leading.naturalWidth)requestTile(endOfView(position),'low');
+    }
+    track.addEventListener('load',warmNext,true);
     // Recycle only the tiles outside the screen. The full catalogue can grow without loading every original.
     function draw(){
       if(!stride||!slots)return;
       const whole=Math.floor(position),first=whole-pad;
-      const priority=index=>index===whole?'high':index>=whole&&index<Math.ceil(position+viewport.clientWidth/stride)?'auto':'low';
+      const viewChanged=first!==start||requestedEnd!==endOfView(position);
       if(start===null||Math.abs(first-start)>=slots){
         track.replaceChildren();
-        for(let n=0;n<slots;n++)track.append(makeTile(first+n,priority(first+n)));
+        for(let n=0;n<slots;n++)track.append(makeTile(first+n));
       }else if(first>start){
-        for(let i=start;i<first;i++){track.firstElementChild.remove();track.append(makeTile(i+slots,priority(i+slots)));}
+        for(let i=start;i<first;i++){track.firstElementChild.remove();track.append(makeTile(i+slots));}
       }else{
-        for(let i=start;i>first;i--){track.lastElementChild.remove();track.prepend(makeTile(i-1,priority(i-1)));}
+        for(let i=start;i>first;i--){track.lastElementChild.remove();track.prepend(makeTile(i-1));}
       }
       start=first;
+      if(viewChanged){requestedEnd=endOfView(position);requestView(position);warmNext();}
       track.style.transform='translate3d('+(-(position-first)*stride)+'px,0,0)';
       const index=wrap(Math.round(position));
       if(index!==current){
@@ -444,12 +460,13 @@ const MEDIA={};
       }
     }
     function layout(){
-      if(!active||!region.clientWidth)return;
+      if(!active||!visible||!region.clientWidth)return;
       const width=viewport.clientWidth;
-      if(!track.firstElementChild){track.append(makeTile(0,'low',false));start=null;}
+      if(!track.firstElementChild){track.append(makeTile(0));start=null;}
       stride=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
       if(!stride)return;
-      const capacity=Math.ceil(width/stride)+3;
+      visibleSpan=width/stride;
+      const capacity=Math.ceil(visibleSpan)+3;
       const needed=count>1?capacity:1;
       if(needed!==slots){
         slots=needed;start=null;
@@ -459,19 +476,22 @@ const MEDIA={};
     function queue(){
       if(active&&visible&&!frame&&!document.hidden)frame=requestAnimationFrame(tick);
     }
-    function readyAt(at){return filmReady(at,start,track.children,viewport.clientWidth,stride);}
+    function readyAt(at,manual=false){
+      if(manual&&start!==null)requestView(at);
+      return filmReady(at,start,track.children,viewport.clientWidth,stride);
+    }
     function tick(time){
       frame=0;
       const elapsed=last?Math.min(time-last,64):0;
       last=time;
       if(tween){
         if(scene.motion.matches){
-          if(readyAt(tween.to)){position=tween.to;holdUntil=Math.max(holdUntil,time+tween.hold);tween=null;}
-        }else if(tween.elapsed||readyAt(position+Math.max(-1,Math.min(1,tween.to-position)))){
+          if(readyAt(tween.to,true)){position=tween.to;holdUntil=Math.max(holdUntil,time+tween.hold);tween=null;}
+        }else if(tween.elapsed||readyAt(position+Math.max(-1,Math.min(1,tween.to-position)),true)){
           const spent=Math.min(tween.duration,tween.elapsed+elapsed),t=spent/tween.duration;
           const proposed=tween.from+(tween.to-tween.from)*(1-Math.pow(1-t,3));
           const next=position+Math.max(-.45,Math.min(.45,proposed-position));
-          if(readyAt(next)){
+          if(readyAt(next,true)){
             tween.elapsed=spent;position=next;
             if(t===1&&Math.abs(position-tween.to)<1e-6){
               position=tween.to;holdUntil=Math.max(holdUntil,time+tween.hold);tween=null;
@@ -491,7 +511,7 @@ const MEDIA={};
       last=0;queue();
     }
     function settle(to,duration,hold){
-      if(scene.motion.matches&&readyAt(to)){
+      if(scene.motion.matches&&readyAt(to,true)){
         tween=null;position=to;holdUntil=performance.now()+hold;draw();
       }else{
         tween={from:position,to,elapsed:0,duration:scene.motion.matches?1:duration,hold};
@@ -554,6 +574,7 @@ const MEDIA={};
       else {cancelAnimationFrame(frame);frame=0;drag=null;tween=null;}
     },changeMotion(){setPaused(scene.motion.matches);},dispose(){
       active=false;cancelAnimationFrame(frame);observer.disconnect();
+      track.removeEventListener('load',warmNext,true);
       window.removeEventListener('resize',layout);
       window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);
     }});
@@ -573,14 +594,17 @@ const HERO_SIZES='(max-width:700px) 77vw, (max-width:860px) 42vw, 330px';
 const CARD_SIZES='(max-width:700px) 43vw, (max-width:860px) 39vw, 300px';
 const ALBUM_SIZES='(max-width:680px) 45vw, 300px';
 const previewWidths={"10-48":623,"10-50":623,"10-52":623,"13-20":1024,"13-21":1024};
-function thumbnail(p,{sizes=CARD_SIZES,priority='auto',lazy=false,load=true}={}){
+function thumbnail(p,options={}){
  const im=new Image();im.alt=caption(p);im.decoding='async';
- if(!load)return im;
+ if(options.load!==false)loadThumbnail(im,p,options);
+ return im;
+}
+function loadThumbnail(im,p,{sizes=CARD_SIZES,priority='auto',lazy=false}){
  im.loading=lazy?'lazy':'eager';im.fetchPriority=priority;im.sizes=sizes;
  const cap=Math.min(1080,previewWidths[p.id]||1080);
  const variants=[540,768].filter(w=>w<cap).map(w=>'images/'+p.id+'-w'+w+'.webp '+w+'w');
  variants.push(imageURL(p,true)+' '+cap+'w');
- im.srcset=variants.join(', ');im.src=imageURL(p,true);return im;
+ im.srcset=variants.join(', ');im.src=imageURL(p,true);
 }
 function filmReady(at,start,children,width,stride){
  if(start===null||!stride)return false;
