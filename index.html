@@ -2264,6 +2264,32 @@ body.is-home{--paper:#f9f8f4;--ink:#191b19;--edges:3.3vw;--bar:clamp(64px,8.1svh
  .outfit-plate:nth-child(even){--follow:.9}
 }
 
+.home-series:focus{outline:none}
+.home-series{--edge:var(--edges);padding-top:calc(var(--bar) + clamp(17px,1.85vw,40px));padding-inline:var(--edge);overflow-anchor:none}
+.home-series .section-name{align-items:baseline;gap:14px;margin-bottom:clamp(22px,2.1vw,46px)}
+.home-series h2{display:flex;align-items:flex-start;gap:.23em;font:500 clamp(39px,4.7vw,104px)/1.1 var(--song);letter-spacing:-.055em}
+.home-series h2 sup{margin:0;font:italic 400 .42em/1.2 var(--book);letter-spacing:0;color:#606257}
+.home-series .switch{align-self:flex-end;gap:clamp(18px,1.55vw,32px);margin:0}
+.home-series .filters{display:flex;align-items:center;gap:clamp(20px,2.35vw,51px);padding-top:clamp(12px,1.25vw,27px);margin-bottom:clamp(20px,1.86vw,42px)}
+.home-series .filters button,.home-series .switch button{padding-block:0;min-height:38px}
+.home-series .gallery:not(.listed){column-gap:clamp(12px,1.4vw,34px)}
+.home-series .gallery:not(.listed) .meta-line{align-items:baseline}
+.home-series .gallery:not(.listed) .meta-line strong{line-height:1.4}
+.home-series .gallery.listed .art{aspect-ratio:3/4;height:auto}
+@media(max-width:760px){
+ .home-series{padding-top:calc(var(--bar) + 12px)}
+ .home-series h2{font-size:clamp(30px,8vw,52px)}
+ .home-series .section-name{align-items:center;margin-bottom:16px}
+ .home-series .filters{justify-content:space-between;flex-wrap:nowrap;gap:0;padding:5px 0 0;margin:0 0 16px}
+ .home-series .filters button{font-size:clamp(12px,3.36vw,16px);letter-spacing:0}
+ .home-series .switch{gap:15px;align-self:center}
+ .home-series .switch button{font-size:13px}
+ .home-series .gallery:not(.listed){column-gap:2.7vw;row-gap:clamp(28px,7vw,44px)}
+ .home-series .gallery:not(.listed) .cover-link{grid-column:span 6}
+ .home-series .gallery:not(.listed) .meta-line strong{font-size:clamp(15px,3.98vw,24px)}
+ .home-series .gallery:not(.listed) .eyebrow{display:none}
+}
+@media(max-width:329px){.home-series .filters button{font-size:11.5px}.home-series .switch{gap:10px}}
   </style>
 </head>
 <body>
@@ -5806,7 +5832,14 @@ function homepage(){
   <div class="inspection-title"><h2>再靠近一点</h2><span>${bloom} 印花细节</span></div>
   <div class="triptych">${closerLooks.map(homeDetail).join('')}</div>
  </section>
- <a class="book-end" href="#editions"><span class="end-mark">${bloom}</span><span>翻看全部系列<sup>${editions.length}</sup></span>${arrow()}</a>`;
+ <section id="editions" tabindex="-1" class="index home-series" aria-labelledby="series-heading">
+  <div class="opposite section-name">
+    <h2 id="series-heading">全部系列<sup aria-live="polite">${editions.length}</sup></h2>
+    <div class="switch" role="group" aria-label="系列展示方式"><button>图集</button><button>列表</button></div>
+  </div>
+  <div class="filters" role="group" aria-label="按主题筛选">${groups.map(k=>`<button>${k}</button>`).join('')}</div>
+  <div class="gallery"></div>
+ </section>`;
  hero=$('.frontispiece');saying=$('.byline');homeFeature=$('.leaf-chapter');
  showPair();swipe(hero,advanceCover);
  $('.turn-pair .prev').onclick=()=>advanceCover(-1);
@@ -5832,30 +5865,33 @@ function homepage(){
    history.replaceState({...history.state,wholePrint},'',location.href);
  };
  bindNotes();
+ bindSeries();
 }
-function indexPage() {
-  page.innerHTML=`<section class="index">
-    <div class="opposite section-name"><h1>系列索引<sup>${editions.length}</sup></h1>
-      <div class="switch"><button>图集</button><button>列表</button></div></div>
-    <div class="filters" aria-label="按主题筛选">${groups.map(k=>`<button>${k}</button>`).join('')}</div>
-    <div class="gallery"></div></section>`;
-  const modes=document.querySelectorAll('.switch button'),filters=document.querySelectorAll('.filters button');
-  function setList(value) {
-    isListing=value;
-    $('.gallery').classList.toggle('listed',value);
-    modes.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(Boolean(i)===value)));
+function seriesTop(){
+  const section=document.getElementById('editions');
+  return section?Math.round(section.getBoundingClientRect().top+scrollY):0;
+}
+function bindSeries(){
+  const section=document.getElementById('editions');
+  const gallery=section.querySelector('.gallery');
+  const modes=section.querySelectorAll('.switch button'), filters=section.querySelectorAll('.filters button');
+  function layout(list){
+    isListing=list;
+    gallery.classList.toggle('listed',list);
+    modes.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(Boolean(i)===list)));
   }
-  function filterBy(group) {
-    topic=group;
-    const result=reading.filter(e=>topics[group].includes(e.key));
-    $('.index sup').textContent=result.length;
-    $('.gallery').innerHTML=result.map(ed=>issueLink(ed)).join('');
-    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===group)));
-    setList(isListing);
+  function choose(group){
+    topic=groups.includes(group)?group:'全部';
+    const result=reading.filter(e=>topics[topic].includes(e.key));
+    section.querySelector('h2').firstChild.nodeValue=topic==='全部'?'全部系列':topic;
+    section.querySelector('sup').textContent=result.length;
+    gallery.innerHTML=result.map(ed=>issueLink(ed)).join('');
+    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===topic)));
+    layout(isListing);
   }
-  modes.forEach((btn,i)=>btn.onclick=()=>setList(Boolean(i)));
-  filters.forEach(btn=>btn.onclick=()=>{filterBy(btn.textContent);enterWatch?.disconnect();revealOnScroll()});
-  filterBy(topic);
+  modes.forEach((btn,i)=>btn.onclick=()=>layout(Boolean(i)));
+  filters.forEach(btn=>btn.onclick=()=>choose(btn.textContent));
+  choose(topic);
 }
 function aboutPage() {
   page.innerHTML=`<article class="about">
@@ -6512,21 +6548,22 @@ function render(origin) {
   const state = history.state || {};
   const params = new URLSearchParams(hash.slice(1));
   const ed = editions.find(item=>item.key===params.get('collection'));
-  const screen = ed ? albumURL(ed) : (['#editions','#about','#saved','#wear'].includes(hash) || wardrobe.some(w=>hash==='#wear='+w.key)) ? hash : '#home';
+  const screen = ed ? albumURL(ed) : (['#about','#saved','#wear'].includes(hash) || wardrobe.some(w=>hash==='#wear='+w.key)) ? hash : '#home';
   const outfit = features.indexOf(params.get('looks'));
   const number = Number(params.get('look'));
   const large = ed && Number.isInteger(number) && number>=1 && number<=ed.photos.length;
   if (screen===rendered) {
     if(outfit>=0){displayOutfit(outfit);return;}
-    if(!box.open && screen==='#home' && (hash==='#looks'||state.y!=null)){
-      window.scrollTo({top:state.y??wallTop(),behavior:'instant'});outfitDrift.reset();return;
+    if(!box.open && screen==='#home' && (hash==='#looks'||hash==='#editions'||state.y!=null)){
+      if($('#editions .filters [aria-pressed=true]')?.textContent!==topic || $('#editions .gallery').classList.contains('listed')!==isListing)bindSeries();
+      window.scrollTo({top:state.y??(hash==='#editions'?seriesTop():wallTop()),behavior:'instant'});outfitDrift.reset();return;
     }
     if (large) {openedFromPage = !!state.lightbox; showViewer(number-1);}
     else if (box.open) hideViewer();
     else window.scrollTo(0,0);
     return;
   }
-  const restoring = !origin && current && returnTarget?.from===screen ? returnTarget : null;
+  const restoring = !origin && current && (returnTarget?.from===screen || (screen==='#home' && returnTarget?.from==='#editions')) ? returnTarget : null;
   const inView = element => {
     if (!element) return false;
     const r = element.getBoundingClientRect();
@@ -6550,17 +6587,16 @@ function render(origin) {
       else a.removeAttribute('aria-current');
     }
     if (ed) albumPage(ed,state);
-    else if (screen==='#editions') indexPage();
     else if (screen==='#about') aboutPage();
     else if (screen==='#saved') savedPage();
     else if (screen.startsWith('#wear')) wearPage(params.get('wear'));
     else homepage();
     savedStatus();
-    const heading = ed?title(ed):screen.startsWith('#wear')?'穿搭手记':({'#editions':'系列索引','#about':'关于尘思羽','#saved':'我的收藏'})[screen];
+    const heading = ed?title(ed):screen.startsWith('#wear')?'穿搭手记':({'#about':'关于尘思羽','#saved':'我的收藏'})[screen];
     document.title=(heading?heading+' · ':'')+'一件印花T恤 · 尘思羽';
     recordVisiblePage();
     page.focus({preventScroll:true});
-    window.scrollTo(0,state.y ?? (outfit>=0?wallTop(outfit):hash==='#looks'?wallTop():state.startStory?noteOffset():0));
+    window.scrollTo(0,state.y ?? (outfit>=0?wallTop(outfit):hash==='#looks'?wallTop():hash==='#editions'?seriesTop():state.startStory?noteOffset():0));
     outfitDrift.bind();
     if(outfit>=0)displayOutfit(outfit);
     lastY=scrollY; placeMast();
@@ -6606,6 +6642,16 @@ document.addEventListener('click', event => {
     history[direct?'pushState':'replaceState']({from,lead:a.dataset.id},'',a.hash);
     render();return;
   }
+  if(a.hash==='#editions' && rendered==='#home'){
+    if(locationKey()!=='#editions'){
+      history.replaceState({...history.state,y:scrollY,coverNumber,isListing,noteIndex,topic},'',location.href);
+      history.pushState({coverNumber,isListing,noteIndex,topic,wholePrint:history.state?.wholePrint},'',a.hash);
+    }
+    if(a.closest('.outfit-head') && topic!=='全部') $('#editions .filters button').click();
+    $('#editions').focus({preventScroll:true});
+    window.scrollTo({top:seriesTop(),behavior:motion.matches?'instant':'smooth'});
+    return;
+  }
   if(a.hash==='#looks' && rendered==='#home'){
     window.scrollTo({top:wallTop(),behavior:motion.matches?'instant':'smooth'});return;
   }
@@ -6616,12 +6662,13 @@ document.addEventListener('click', event => {
     const group=spread ? [...spread.querySelectorAll('.photo-open')].map(el=>el.dataset.id) : [];
     moveTo(a.hash,{...history.state,lightbox:true,group});return;
   }
+  const seriesCover=a.closest('#editions .cover-link');
   const imageLink = event.target.closest('[data-id]') || a;
   const image = a.classList.contains('press-photo') ? null : a.closest('.frontispiece')&&!a.classList.contains('fold-image') ? $('.exposure .lead img') : imageLink.querySelector('img:not(.prior-look)');
   const lead = imageLink.dataset.id;
   const origin = !image || !lead ? undefined :
-    (a.closest('.frontispiece')?'.exposure .fold-image':a.closest('.note-side')?'.note-side a':'a') + '[data-id="' + lead + '"] img';
-  const from = locationKey();
+    (seriesCover?'#editions .cover-link':a.closest('.frontispiece')?'.exposure .fold-image':a.closest('.note-side')?'.note-side a':'a') + '[data-id="' + lead + '"] img';
+  const from=seriesCover?'#editions':locationKey()==='#editions'?'#home':locationKey();
   history.replaceState({...history.state,y:scrollY,coverNumber,isListing,noteIndex,topic,dense},'',location.href);
   const startStory=!!a.closest('.note-copy')&&a.hash.startsWith('#wear=');
   history.pushState({from,lead,origin,startStory},'',a.hash);
@@ -6636,7 +6683,7 @@ window.addEventListener('popstate',() => {
   topic=state.topic||'全部';
   render();
 });
-if(locationKey()==='#looks'||locationKey().startsWith('#looks=')){
+if(locationKey()==='#editions'||locationKey()==='#looks'||locationKey().startsWith('#looks=')){
 
   history.replaceState({...history.state,y:null},'',location.href);
 }
@@ -6696,15 +6743,15 @@ function showMovement(){
 }
 
 
-if(location.hash==='#looks' && !new URLSearchParams(location.search).has('motion')){
+if(['#looks','#editions'].includes(location.hash) && !new URLSearchParams(location.search).has('motion')){
   const initial=new AbortController(), options={signal:initial.signal,capture:true,passive:true};
   const release=()=>initial.abort();
   for(const type of ['wheel','touchstart','pointerdown','keydown','hashchange','popstate','pagehide']){
     window.addEventListener(type,release,options);
   }
   const align=()=>{
-    if(initial.signal.aborted||location.hash!=='#looks'||box.open)return;
-    const top=wallTop();
+    if(initial.signal.aborted||!['#looks','#editions'].includes(location.hash)||box.open)return;
+    const top=location.hash==='#editions'?seriesTop():wallTop();
     if(Math.abs(top-scrollY)>1)window.scrollTo({top,behavior:'instant'});
     outfitDrift.reset();
   };
