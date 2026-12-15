@@ -6,8 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="page-type" content="product">
   <meta name="site-kind" content="other">
-  <meta name="description" content="尘思羽的原创印花 T 恤画册。从一枝花、一只猫开始，看一件印花 T 恤与日常基础款的不同穿法。">
-  <title>一件印花T恤 · 尘思羽</title>
+  <meta name="description" content="一件印花T恤，专注基础款穿搭。品牌主理人尘思羽，从日常衣柜出发，分享原创印花和整套穿搭。">
+  <link rel="preload" as="image" href="images/print-pear.webp">
+<title>一件印花T恤 · 尘思羽</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='29' font-size='34'%3E✽%3C/text%3E%3C/svg%3E">
   <style>
 
@@ -2354,11 +2355,264 @@ body.is-home{--paper:#f9f8f4;--ink:#191b19;--edges:3.3vw;--bar:clamp(64px,8.1svh
  .home-series .reel-nav .reel-count{min-width:3.45em}
 }
 
-  </style>
+  
+/* 首屏：五张胸印对位，展开各自的穿搭 */
+.frontispiece{--stock8:#f1eae4;--tone:#963f31}
+.frontispiece[data-slot="1"]{--stock8:#f4ecd8;--tone:#342a1f}
+.frontispiece[data-slot="2"]{--stock8:#e7edf1;--tone:#35577d}
+.frontispiece[data-slot="3"]{--stock8:#f4ecdd;--tone:#995a10}
+.frontispiece[data-slot="4"]{--stock8:#e4e9e3;--tone:#29493f}
+.frontispiece .fold-image.lead{height:var(--heroH)}
+.frontispiece .fold-image.lead img{
+  position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;
+  transform-origin:0 0;transform:translate3d(calc(var(--dx) * var(--focus) * 1%), calc(var(--dy) * var(--focus) * 1%),0) scale(calc(1 + var(--mag) * var(--focus)));
+  animation:none;scale:1;transition:none
+}
+.frontispiece .fold-image.mate img{animation:none}
+.frontispiece .cut-type{z-index:4}
+.frontispiece .letter-run span:is(:nth-child(3),:nth-child(4)){color:var(--tone);transition:color .34s ease}
+.frontispiece .cut-type .letter-run{letter-spacing:0}
+.frontispiece .plate-label{gap:1.2vw}
+.plate-label strong{white-space:nowrap}
+.plate-label .print-no{position:relative;min-width:4em;display:flex;align-items:baseline;gap:.6em}
+.print-no i{width:clamp(32px,3.2vw,70px);height:1px;background:#2623213b;display:inline-block;position:relative;align-self:center}
+.print-no i:after{content:"";position:absolute;inset:0;background:var(--tone);transform-origin:left;animation:meter 3.7s linear both}
+@keyframes meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.frontispiece.holding .print-no i:after{animation-play-state:paused}
+.frontispiece:not(.running) .print-no i:after{animation:none}
+.frontispiece .unfold{color:var(--ink);letter-spacing:.12em;line-height:1.2}
+.turn-pair .switch-print{position:relative;min-width:44px}
+.switch-print i{width:10px;height:13px;border-inline:2px solid currentColor}
+.switch-print[aria-pressed=true] i{border:0;width:12px;height:13px;clip-path:polygon(9% 0,100% 50%,9% 100%);background:currentColor}
+.switch-print[hidden]{display:none}
+.frontispiece .fold-type p{letter-spacing:.015em}
+.frontispiece .unfold span:first-child{white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) and (min-height:511px){
+ .frontispiece{height:231svh}
+}
+@media (min-width:761px) and (aspect-ratio > 17/20){
+ .frontispiece[data-slot] .cut-type{font-size:var(--typeSize);margin-top:0}
+ .frontispiece .letter-run{padding-inline:1.84vw;grid-template-columns:1fr 1fr repeat(2,calc(var(--startW)*.5)) 1fr 1fr}
+ .frontispiece .letter-run span:nth-child(3){translate:5% 0}
+ .frontispiece .letter-run span:nth-child(4){translate:-5% 0}
+ .frontispiece[data-slot="1"] .letter-run span:is(:nth-child(3),:nth-child(4)){color:#ffd238;-webkit-text-stroke:.005em #4b300d}
+ .frontispiece[data-slot] .fold-type h2{font-size:min(6.4vw,12.8svh);letter-spacing:-.07em;padding-right:.067em}
+ .frontispiece .fold-type p{font-size:clamp(15px,1.26vw,25px);line-height:1.84}
+}
+@media (max-width:760px),(max-aspect-ratio:17/20){
+ .frontispiece .fold-foot{grid-template-columns:1fr auto auto;gap:2vw}
+ .frontispiece .plate-label{gap:.45em;flex-direction:column;align-items:start;justify-content:center}
+ .frontispiece .plate-label .print-no{font-size:14px;gap:.52em}
+ .frontispiece .turn-pair{gap:1vw}
+ .frontispiece .unfold{justify-content:center;gap:8px;font-size:13px;min-width:44px}
+ .frontispiece:not(.opened) .unfold span{display:inline}
+ .frontispiece .cut-type{font-size:15.6vw;z-index:4}
+ .frontispiece .letter-run{padding-inline:1.4vw}
+ .frontispiece .fold-type p{font-size:clamp(13px,min(4.14vw,2.35svh),22px);line-height:1.83;width:36.8vw}
+ .frontispiece .fold-type h2{font-size:min(14vw,7.4svh)}
+}
+@media(max-width:364px){.frontispiece:not(.opened) .unfold .arrow{display:none}}
+@media(prefers-reduced-motion:reduce),(max-height:510px) and (orientation:landscape){
+ .frontispiece .switch-print{display:none}
+ .frontispiece .letter-run span{transition:none}
+ .frontispiece .print-no i:after{animation:none}
+}
+
+
+/* 开场先交代人和衣服，保留上一版原地后退和双幅展开 */
+.frontispiece .fold-image.lead img{transform-origin:left top}
+.frontispiece .fold-stage h1{letter-spacing:0}
+
+@media(min-width:761px) and (aspect-ratio > 17/20){
+ .frontispiece[data-slot] .cut-type{font-weight:500}
+ .frontispiece .letter-run span:is(:nth-child(3),:nth-child(4)){font-size:.95em}
+ .frontispiece[data-slot="2"] .letter-run span:is(:nth-child(3),:nth-child(4)){color:#355d87}
+}
+@media(max-width:760px),(max-aspect-ratio:17/20){
+ .frontispiece .letter-run span:is(:nth-child(3),:nth-child(4)){color:var(--tone);text-shadow:none}
+}
+.is-home .byline{
+ display:grid;grid-template-columns:55fr 40fr;gap:5%;align-items:center;
+ padding:clamp(90px,10vw,220px) 7vw;background:var(--paper);color:var(--ink)
+}
+.byline .brand-claim{font:500 clamp(42px,5.45vw,135px)/1.27 var(--song);letter-spacing:-.048em;margin:0}
+.brand-claim>span{display:block;white-space:nowrap}
+.brand-claim .latin{font-family:var(--book);font-size:1.03em;margin-inline:.065em}
+.byline .origin-text{justify-self:start;max-width:26em;font-size:clamp(16px,1.24vw,26px);padding-top:.45em}
+.byline .origin-text p{line-height:1.9;font-size:inherit;text-wrap:pretty;margin:0;letter-spacing:.015em}
+.byline .owner-link{display:inline-flex;align-items:center;gap:.85em;font-size:clamp(14px,1.03vw,20px);margin-top:1.58em;min-height:44px}
+.owner-link svg{width:1.55em;height:1.55em}
+.owner-link .arrow{margin-left:.45em}
+.byline .owner-link:hover .arrow{translate:3px -3px}
+.about .letter h1,.about .memory h2{font:500 clamp(42px,4.7vw,108px)/1.21 var(--song);letter-spacing:-.045em;margin:1.5vw 0 2vw}
+.about .letter .kicker,.about .memory .kicker{font:500 clamp(14px,1.04vw,21px)/1.5 'PingFang SC',sans-serif;letter-spacing:.065em}
+.about .about-copy p{font-size:clamp(16px,1.2vw,23px);line-height:1.9;letter-spacing:.01em;text-wrap:pretty;max-width:27em}
+.about .memory .about-copy{min-width:0}
+.about .about-copy a{min-height:44px}
+.about .memory h2{font-size:clamp(32px,3.38vw,84px);letter-spacing:-.03em}
+@media(max-width:900px){
+ .is-home .byline{padding:12vw 5.5vw;grid-template-columns:51fr 44fr}
+ .byline .brand-claim{font-size:5.58vw}
+ .byline .origin-text{font-size:15px}
+}
+@media(max-width:760px){
+ .is-home .byline{display:flex;flex-direction:column;gap:7vw;align-items:stretch;padding:18vw 6vw 16vw}
+ .byline .brand-claim{font-size:10.35vw;line-height:1.3;letter-spacing:-.044em}
+ .byline .origin-text{font-size:clamp(15px,4.05vw,21px);padding:0;max-width:none}
+ .byline .owner-link{margin-top:1.1em;font-size:clamp(14px,3.5vw,20px)}
+ .about .letter h1{font-size:clamp(36px,11vw,74px);margin-block:5vw}
+ .about .memory h2{font-size:9vw;margin-block:4vw}
+ .about .about-copy p{font-size:clamp(15px,4.18vw,21px)}
+}
+
+
+.frontispiece .fold-image.lead{opacity:var(--inkIn,0)}
+.frontispiece .fold-image.lead img{transform:none}
+.ink-master{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;z-index:3;display:block;contain:layout paint}
+.ink-master[hidden]{display:none}
+.ink-master img{height:100%;width:100%;max-width:none;display:block}
+.ink-master[data-for=cat-seven-13] img{filter:url(#paper-alpha)}
+.fold-stage .replaced{pointer-events:none}
+.fold-stage .replaced .ink-master{animation:withdraw .35s ease forwards;pointer-events:none!important}
+@keyframes withdraw{to{opacity:0}}
+.frontispiece[data-slot] .cut-type{font-size:var(--typeSize);margin:0;text-align:center;line-height:1.1}
+.frontispiece[data-slot] .letter-run{
+ display:inline-flex;gap:.035em;align-items:baseline;justify-content:center;padding:0;letter-spacing:-.04em;white-space:nowrap
+}
+.frontispiece[data-slot] .letter-run span:is(:nth-child(3),:nth-child(4)){color:var(--tone);font-size:1em;translate:0 0;text-shadow:none;-webkit-text-stroke:0;transition:color .35s ease}
+.frontispiece[data-slot="1"] .letter-run span:is(:nth-child(3),:nth-child(4)){color:#93651b}
+.frontispiece .letter-run .roman{font-size:1.14em;margin-inline:.055em;transform:translateY(.02em)}
+.frontispiece .cut-type{z-index:4}
+@media(prefers-reduced-motion:no-preference) and (min-height:511px){.frontispiece{height:246svh}}
+@media(prefers-reduced-motion:reduce),(max-height:510px) and (orientation:landscape){
+ .ink-master{display:none}
+ .frontispiece .fold-image.lead{opacity:1}
+}
+
+/* 花枝与猫耳周围留白，合拢时露出衣料和原图中的阴影。 */
+.ink-master:is([data-for=cat-seven-13],[data-for="16-03"])+.lead::after{
+ content:'';position:absolute;left:39.8%;top:36.9%;width:27.5%;height:30%;
+ background:linear-gradient(100deg,#e9e7ec,#fafafa 40%,#efedef);box-shadow:0 0 5px 1px #f6f5f7;
+ transform:rotate(3deg);border-radius:11% 9% 3% 12%;opacity:var(--veil,0);pointer-events:none
+}
+.ink-master[data-for="16-03"]+.lead::after{
+ left:36.8%;top:37.7%;width:26.9%;height:14.7%;transform:rotate(7deg);
+ background:linear-gradient(110deg,#e9e7eb,#f8f6f7 47%,#f3f0f0);border-radius:16% 2% 15% 5%
+}
+
+
+/* 第十八版 · 梨花 554 */
+.note-tabs:has(>button:nth-child(4)){gap:clamp(12px,1.55vw,34px);flex-wrap:nowrap}
+.note-tabs button{white-space:nowrap}
+.note-story .crop-art[data-id="look-901"] img{position:absolute;height:auto;max-width:none;top:50%;left:50%;width:212%;transform:none;translate:-50% -51%}
+@media(max-width:900px){.is-home .note-tabs:has(>button:nth-child(4)){gap:clamp(9px,4.7vw,26px)}}
+
+.pear-stage{position:relative;isolation:isolate;height:clamp(575svh,304vw,660svh);--pear-blue:#385b86;--margin:var(--edges);background:#faf9f5}
+.pear-window{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#faf9f5;touch-action:pan-y pinch-zoom}
+.pear-light,.pear-light i{position:absolute;inset:0;pointer-events:none}
+.pear-light{opacity:0}.pear-light i{opacity:0}
+.pear-window .look-leaf{box-shadow:none}
+.pear-caption{display:grid;justify-items:start;align-items:center;pointer-events:none}
+.pear-caption a{grid-area:1/1;opacity:0;pointer-events:none}
+.pear-caption:not([inert]) a:not([inert]){pointer-events:auto}
+.pear-stage.running .look-leaf,.pear-stage.running .pear-print,.pear-stage.running .pear-entry{will-change:transform,opacity}
+.pear-stage.running .pear-window{contain:layout paint}
+.pear-stage.running .pear-light i{backface-visibility:hidden}
+.pear-foot .pear-rule:after{transition:none!important}
+.pear-caption .pear-kicker{white-space:nowrap}
+.pear-stack .look-leaf:not(:first-child)::before{opacity:1}
+.pear-word{position:absolute;z-index:2;pointer-events:none;left:0;width:100%;top:77%;text-align:center;line-height:1.1;
+ font:400 min(12vw,16.7svh)/1.1 var(--song);margin:0;letter-spacing:-.055em;white-space:nowrap;
+ transform:translate3d(0,calc(-50% + 4svh * var(--leave,0)),0);opacity:calc(1 - var(--leave,0))}
+.pear-word span{color:var(--pear-blue)}
+.pear-word i{font:normal 1.095em/1 'Times New Roman',serif;margin:0 .03em}
+.pear-print{position:absolute;left:0;top:0;z-index:13;max-width:none;cursor:pointer;background:none;
+  width:1060px;height:676px;padding:0;transform-origin:0 0;transform:translate(50vw,36svh) scale(.6) translate(-50%,-50%);backface-visibility:hidden}
+.pear-print img,.look-leaf img{display:block;margin:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.look-leaf{position:absolute;display:block;top:0;left:0;translate:-50% -50%;transform-origin:50% 50%;width:var(--sheetW);height:var(--sheetH);transform:translate(170vw,50vh);
+  background:transparent;cursor:pointer;touch-action:pan-y pinch-zoom;backface-visibility:hidden;isolation:isolate}
+.look-leaf::before{content:"";position:absolute;inset:1px;z-index:-1;opacity:var(--shade,0);box-shadow:0 .65vh 1.6vh -.6vh #15181f24,0 .1vh .45vh #10121b12}
+.look-leaf:first-of-type::after{content:"";position:absolute;left:41.8%;width:15.9%;top:28%;height:7.8%;
+ transform:rotate(-2deg);background:linear-gradient(102deg,#f0eef1 8%,#faf9fb 29%,#f6f5f7 59%,#efedf1 92%);opacity:var(--cover,0);
+ box-shadow:0 0 3px 1px #f6f5f8;pointer-events:none;border-radius:6%}
+.look-leaf[inert],.pear-print[inert],.pear-caption[inert]{pointer-events:none}
+.pear-stack{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pear-stack .look-leaf:not([inert]){pointer-events:auto}
+.pear-stage a,.pear-stage button{color:inherit}
+.pear-caption{
+ position:absolute;z-index:1;left:62%;top:49.5%;transform:translate3d(calc((1 - var(--spread,0))*4vw),-50%,0);opacity:var(--spread,0);
+ width:35%;text-align:left;color:#1b1c1b;font-family:var(--song)}
+.pear-caption a{display:inline-flex;align-items:flex-start;flex-direction:column;max-width:100%}
+.pear-kicker{display:flex;gap:1.05em;align-items:center;color:var(--detail,#3b5674);font-size:clamp(13px,1.12vw,21px);letter-spacing:.07em}
+.pear-kicker:before{content:'';width:2.5em;height:1px;background:currentColor}
+.pear-caption h2{font:400 min(5.2vw,9.2svh)/1.22 var(--song);margin:.25em 0 .24em -.048em;letter-spacing:-.07em}
+.pear-caption h2.long{font-size:min(4.32vw,8.4svh)}
+.pear-caption p{font:400 clamp(15px,1.24vw,25px)/1.66 var(--song);margin:0;letter-spacing:.015em;text-wrap:balance}
+.pear-link{display:flex;align-items:center;gap:.42em;margin-top:clamp(28px,5.1svh,66px);padding-bottom:.4em;
+ border-bottom:1px solid;color:var(--detail,#3b5674);font:500 clamp(12px,.89vw,18px)/1.45 var(--sans,sans-serif);letter-spacing:.09em}
+.pear-link .arrow{transition:translate .3s ease}
+.pear-caption a:hover .arrow{translate:3px -3px}
+.pear-foot{position:absolute;z-index:14;inset:auto var(--edges) 1.5svh;display:grid;align-items:center;grid-template-columns:1fr auto 1fr;pointer-events:none}
+.pear-foot>*{pointer-events:auto}
+.pear-meter{justify-self:start;display:flex;align-items:center;font:400 clamp(14px,1.1vw,21px)/1 Georgia,serif;font-variant-numeric:tabular-nums;gap:.68em}
+.pear-meter span{font:inherit}
+.pear-meter .faint{opacity:.68}
+.pear-rule{width:clamp(42px,5.1vw,90px);height:1px;background:#1a191826;display:block;position:relative}
+.pear-rule:after{content:"";position:absolute;inset:0;transform:scaleX(var(--fill,.14));background:currentColor;transform-origin:left;transition:none}
+.pear-step,.pear-turn button{height:44px;display:flex;align-items:center;justify-content:center;gap:10px;font:500 clamp(12px,.91vw,17px)/1.5 var(--sans,sans-serif);letter-spacing:.08em}
+.pear-step .arrow{width:19px;height:1px;transform:rotate(90deg)}
+.pear-step .arrow:after{width:8px;height:8px;border-width:1px}
+.pear-turn{justify-self:end;display:flex;align-items:center;gap:clamp(4px,.95vw,25px)}
+.pear-turn button{min-width:44px;transition:opacity .24s,translate .24s}
+.pear-turn .arrow{height:1px;width:clamp(24px,2.65vw,60px)}
+.pear-turn .arrow:after{border-width:1px;height:.67em;width:.67em}
+.pear-turn button:last-child{justify-content:flex-end}
+.pear-turn button:disabled{opacity:.26;cursor:default}
+@media(hover:hover){.pear-turn button:first-child:not(:disabled):hover{translate:-4px 0}.pear-turn button:last-child:not(:disabled):hover{translate:4px 0}}
+.pear-stage [hidden]{display:none!important}
+@media (max-width:760px),(max-aspect-ratio:17/20) {
+ .pear-stage{height:535svh}
+ .pear-word{font-size:min(15.2vw,11.3svh);top:73%}
+ .pear-foot{bottom:max(1.8svh,env(safe-area-inset-bottom));inset-inline:5vw}
+ .pear-meter{font-size:13px;gap:.5em}
+ .pear-rule{width:7.9vw}
+ .pear-step{font-size:12px;gap:6px}
+ .pear-turn{gap:0}
+ .pear-caption{top:73.8%;left:8%;width:84%;height:31svh;overflow:hidden;
+  mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);
+  transform:translate3d(0,calc(-50% + (1 - var(--spread,0))*2svh),0)}
+ .pear-caption a{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto}
+ .pear-kicker{grid-column:1;grid-row:1;font-size:min(3.3vw,1.8svh)}
+ .pear-caption h2,.pear-caption h2.long{font-size:min(9vw,5.25svh);grid-row:2;grid-column:1;line-height:1.15;margin:.27em 0 .28em -.04em}
+ .pear-caption p{grid-column:1/3;grid-row:3;font-size:min(3.75vw,1.89svh);line-height:1.44}
+ .pear-link{grid-column:2;grid-row:2;margin:0;place-self:center end;font-size:min(3vw,1.68svh);gap:0}
+}
+@media(prefers-reduced-motion:reduce),(max-height:510px) and (orientation:landscape){
+ .pear-stage{height:100svh}
+ .pear-print,.pear-word{display:none}
+ .pear-window:before,.pear-rule:after,.pear-caption *{transition:none!important}
+}
+@media (max-height:510px) and (orientation:landscape){
+ .pear-caption{left:54%;top:48%;width:45%;height:auto;overflow:visible;mask-image:none;transform:translateY(-50%)}
+ .pear-caption a{display:flex}.pear-caption h2,.pear-caption h2.long{font-size:8.2svh}
+ .pear-caption p,.pear-kicker{font-size:12px}.pear-link{font-size:11px;margin-top:14px}
+ .pear-foot{bottom:0}
+}
+
+body.is-home #mast{transition-property:translate,transform,color,background-color}
+body.is-home #mast.over-hero.compact{height:var(--bar)}
+.pear-window .pear-print,.pear-window .look-leaf,.pear-window .pear-entry,.pear-window .pear-word{transition:none}
+.pear-step span:first-child{min-width:3.3em}
+.pear-stack .look-leaf[inert] img{pointer-events:none}
+
+</style>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <filter id="paper-alpha" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -3.4 2.56 0"/>
+      </filter>
       <path id="petal" d="M18 16C15 11 12 2 18 1C24 2 21 11 18 16Z" fill="currentColor"/>
       <g id="floret">
         <use href="#petal"/><use href="#petal" transform="rotate(45 18 18)"/>
@@ -2376,7 +2630,7 @@ body.is-home{--paper:#f9f8f4;--ink:#191b19;--edges:3.3vw;--bar:clamp(64px,8.1svh
     <a href="#home" class="wordmark" aria-label="一件印花T恤 · 尘思羽，首页">
       <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#floret"/></svg>一件印花T恤
     </a>
-    <nav aria-label="关于与收藏"><a href="#about">关于尘思羽</a>
+    <nav aria-label="关于与收藏"><a href="#about">关于品牌</a>
       <a href="#saved" class="saved-link" aria-label="我的收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg><span>收藏</span><sup></sup></a>
     </nav>
   </header>
@@ -2384,14 +2638,14 @@ body.is-home{--paper:#f9f8f4;--ink:#191b19;--edges:3.3vw;--bar:clamp(64px,8.1svh
     <div class="menu-top"><a class="wordmark" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#floret"/></svg>一件印花T恤</a>
       <button class="cross" aria-label="关闭导航"></button></div>
     <nav><a href="#home">首页</a><a href="#editions">系列索引</a>
-    <a href="#wear">穿搭手记</a><a href="#about">关于尘思羽</a><a href="#saved">我的收藏</a></nav>
+    <a href="#wear">穿搭手记</a><a href="#about">关于品牌</a><a href="#saved">我的收藏</a></nav>
     <p>做好一件印花T恤，专注基础款穿搭。</p>
   </dialog>
   <main id="page" tabindex="-1"></main>
   <footer>
     <div class="foot-top">
       <a href="#home" class="wordmark"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#floret"/></svg>一件印花T恤</a>
-      <nav aria-label="页尾"><a href="#editions">系列索引</a><a href="#wear">穿搭手记</a><a href="#about">关于尘思羽</a><a href="#saved">我的收藏</a></nav>
+      <nav aria-label="页尾"><a href="#editions">系列索引</a><a href="#wear">穿搭手记</a><a href="#about">关于品牌</a><a href="#saved">我的收藏</a></nav>
       <button id="top">回到顶部 ↑</button>
     </div>
     <div class="foot-bottom"><span>© 尘思羽</span><small>原创印花　AI 辅助设计与虚拟上身展示 · 使用匿名访问统计</small></div>
@@ -2409,6 +2663,122 @@ body.is-home{--paper:#f9f8f4;--ink:#191b19;--edges:3.3vw;--bar:clamp(64px,8.1svh
   <noscript>请开启 JavaScript 浏览画册。</noscript>
 <script>
 const editions = [
+  {
+    "key": "cats-in-daylight",
+    "name": "猫咪头像 · 外景两版",
+    "date": "2026-12-13",
+    "photos": [
+      {
+        "id": "look-902",
+        "title": "黑猫与黑色长裤",
+        "code": "902",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-903",
+        "title": "炸毛猫与炭灰褶裙",
+        "code": "903",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-938",
+        "title": "黑猫与编织腰带",
+        "code": "938",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-901",
+        "title": "黑猫与深棕单肩包",
+        "code": "901",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-908",
+        "title": "黑猫与沙色短裤",
+        "code": "908",
+        "w": 1080,
+        "h": 1440
+      }
+    ],
+    "homePhotos": [
+      "look-902",
+      "look-903",
+      "look-938"
+    ]
+  },
+  {
+    "key": "cats-in-the-studio",
+    "name": "猫咪头像 · 棚拍四款",
+    "date": "2026-12-13",
+    "photos": [
+      {
+        "id": "look-860",
+        "title": "圆脸猫与橄榄绿工装裙",
+        "code": "860",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-830",
+        "title": "蓝猫与水洗牛仔裤",
+        "code": "830",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-838",
+        "title": "黑猫与深棕软包",
+        "code": "838",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-870",
+        "title": "圆脸猫与珊瑚色小包",
+        "code": "870",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-837",
+        "title": "黑猫与深色双褶长裤",
+        "code": "837",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-842",
+        "title": "黑猫与腰间方巾",
+        "code": "842",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-846",
+        "title": "黑猫与黄绿色肩包",
+        "code": "846",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "id": "look-836",
+        "title": "黑猫与棕色肩带",
+        "code": "836",
+        "w": 1080,
+        "h": 1440
+      }
+    ],
+    "homePhotos": [
+      "look-860",
+      "look-830",
+      "look-838",
+      "look-846"
+    ]
+  },
   {
     "key": "spring-summer-outdoors",
     "name": "自然外景 · 六款春夏印花",
@@ -5397,34 +5767,68 @@ const editions = [
 <script>
 
 const stories = {
-  'spring-summer-outdoors': ['自然外景', 'Field Notes', '胸前的两只猫已经很亮了。我选了浅米色的裤子，只在腰间留一笔茶棕，和两只猫的毛色呼应。'],
-  'cat-street': ['街头的猫', 'City Cats', '深蓝帽子和牛仔裤都不换，试两件白T。花枝里的猫和帽子同色，另一只黑猫背后的黄，让整套穿搭一下就亮了起来。'],
-  'four-gentlemen-horizontal': ['梅兰竹菊', 'In Bloom', '我把横幅的小画放到白T上。红梅从一角斜着开，金菊把一片灰绿照亮。'],
-  'cat-studio': ['猫咪肖像', 'Studio Cats', '把背景收干净，看看猫的表情。耳朵竖起，眼睛亮了，连一身最简单的白和蓝也变得有点调皮。'],
-  'cat-seven': ['猫的七种样子', 'Cat Studies', '尖耳朵、翘尾巴，还有一声没打完的哈欠。猫只要换个姿势，白T上的留白就跟着变了。'],
-  'pear-duo-pet': ['一起穿梨花', 'In Company', '同一枝梨花，配黑色五分裤，配牛仔裤，还可以落在小狗的三角巾上。'],
-  'pear-and-orchid': ['梨花与春兰', 'Spring Light', '梨花有一方蓝天，兰叶直接从白色里长出来。穿外套的时候，我喜欢把衣襟敞到刚好能看见枝头。'],
-  'four-flowers': ['四种花', 'Four Flowers', '蓝底的绣球带一点紫。我把白T扎进棕色褶裤，露出一条酒红细腰带。'],
-  'one-plant': ['一株植物', 'One Plant', '眼镜蛇瓶子草、荷包牡丹和酸浆，各有一个看过就忘不掉的轮廓。我把它们一株株放到胸前。'],
-  'freestyle': ['自由搭配', 'Off Duty', '同一幅《伞下渡口》，炭灰T配灰短裤，或换一条深酒红的裙子。船上的一点橘红，两套都看得清。'],
-  'summer-lotus': ['夏荷', 'Lotus Season', '一片翻起金边的叶，一只快要长满的莲蓬，还有一朵将开的花。夏天的一池荷，可以分开穿。'],
-  'powder-snow': ['山林粉雪', 'Powder Snow', '雪板斜着冲出一片碎雪。领口系条浅色小方巾，结打在一边，把胸前留给滑雪的人。'],
-  'river-town': ['河镇四时', 'Riverside', '下着雪的巷子、树荫外的水、伞下的渡口。同一个河镇，沿着衣服上的颜色换了四次季节。'],
-  'seaside': ['夏天海边度假', 'By the Sea', '冲浪板上，一人一狗前后站着。海水和牛仔短裤都是蓝的，板底那一道橘红就更显眼了。'],
-  'everyday-birds': ['身边的鸟', 'Bird Watching', '一根羽毛翘起来，一道青光翻过去。等鸟飞走了，我还记得这点颜色。'],
-  'spring-flowers': ['春天的花', 'First Flowers', '红花横着开在白T上，配一条褪色牛仔短裤。淡紫小花落在深紫T上，下面换成浅褐色长裤。'],
-  'pocket-field': ['放学路上的小玩意儿', 'After School', '枝上那串薄薄的翅果，杏黄里透着浅绿。我夹了一只棕包，把那点绿留给袜子。'],
-  'rehmannia': ['地黄的三种配色', 'Three Colours', '同样的白T，杏黄花配橄榄绿短裤，靛蓝叶配水洗牛仔。粉花那件，我从叶子里挑了手袋的颜色。'],
-  'five-elements': ['自然五素材', 'Five Finds', '我试着把自然里的五个小发现放到日常穿搭里。一个红色的圆，隔着几步也能看得见。'],
-  'five-elements-ii': ['自然五素材之二', 'Another Five', '米白T上，一圈嫩绿的叶尖向外伸。手里的布袋也选绿色，深了几度。'],
-  'wildflowers': ['全国野花', 'Wildflowers', '藏蓝色衬得两片白花瓣格外亮。灰裤脚下露出一小截酒红袜子，刚好应着花上的红点。'],
-  'field-wind': ['田埂来风', 'Field Wind', '一根细细的花茎，分出一排蓝色小花。米白T下面，牛仔裤把这片蓝接了下去。']
+  'cats-in-daylight':['树下和海边','', '一件黑猫白T，树下配黑长裤，海边换沙色短裤。'],
+  'cats-in-the-studio':['猫的三张脸','', '蓝灰色的猫脸用一格格像素拼成。黑猫的眼睛是金色，圆脸猫的鼻尖是浅粉色。'],
+  'spring-summer-outdoors': ['自然外景', 'Field Notes', "湖边的白T配浅米色，到了山上，换一条深灰裤子。"],
+  'cat-street': ['街头的猫', 'City Cats', "同一顶深蓝帽子，两件猫咪白T。隔着一条街，哪只猫更好认？"],
+  'four-gentlemen-horizontal': ['梅兰竹菊', 'In Bloom', "梅枝横着伸，竹竿竖着长。四幅印花用了同样的横构图。"],
+  'cat-studio': ['猫咪肖像', 'Studio Cats', "给猫画肖像，有的要从耳朵画到尾巴，有的只要一张脸。"],
+  'cat-seven': ['猫的七种样子', 'Cat Studies', "先看到一对尖耳朵，再看到一双往旁边瞧的眼睛。"],
+  'pear-duo-pet': ['一起穿梨花', 'In Company', "两个人和一只狗穿同款，一枝梨花要画多大？"],
+  'pear-and-orchid': ['梨花与春兰', 'Spring Light', "同样是白T，梨花背后有一方蓝天，春兰只留下花和叶。"],
+  'four-flowers': ['四种花', 'Four Flowers', "四幅一样大的蓝天。绣球占了大半幅，春兰只在叶间露出几朵。"],
+  'one-plant': ['一株植物', 'One Plant', "三株植物配同一方蓝天，沿着轮廓就能认出来。"],
+  'freestyle': ['自由搭配', 'Off Duty', "同一件炭灰T，配灰短裤和酒红裙，分别用了画里的两种颜色。"],
+  'summer-lotus': ['夏荷', 'Lotus Season', "荷花、荷叶、莲蓬分开画。最费心的一笔，藏在荷叶背面。"],
+  'powder-snow': ['山林粉雪', 'Powder Snow', "一只橙色手套露在雪面上，往下才看见滑手和板头。"],
+  'river-town': ['河镇四时', 'Riverside', "同一个河镇，春天看燕子，夏天看荷叶，秋冬再看屋顶和街巷。"],
+  'seaside': ['夏天海边度假', 'By the Sea', "一人一狗同乘一块冲浪板。侧面看，站在最前面的是狗。"],
+  'everyday-birds': ['身边的鸟', 'Bird Watching', "理羽毛的虎皮鹦鹉收起翅膀，转弯的家燕把双翼张开。"],
+  'spring-flowers': ['春天的花', 'First Flowers', "同一枝二月兰，深紫T上看整枝，白T上看花瓣。"],
+  'pocket-field': ['放学路上的小玩意儿', 'After School', "枝头有榆钱，翻起的叶子底下有朵小黄花。这一期，画的是放学路上常见的小东西。"],
+  'rehmannia': ['地黄的三种配色', 'Three Colours', "同一株地黄，三个配色。第一步却是把颜色都拿掉。"],
+  'five-elements': ['自然五素材', 'Five Finds', "灰T上这颗红果是蛇莓。它和草莓的区别，画在了一个个小点上。"],
+  'five-elements-ii': ['自然五素材之二', 'Another Five', "画阿尔泰银莲花，这件米白T只取了叶子。"],
+  'wildflowers': ['全国野花', 'Wildflowers', "一朵虎耳草，换了两种画法。藏蓝T上先看到白，灰T上先看到红。"],
+  'field-wind': ['田埂来风', 'Field Wind', "湖北田埂边有种白花，名字没记住，倒记得花顶像一把平平的小伞。"]
 };
 
 
-const pairs = [["look-692","look-690"],["cat-seven-13","cat-seven-17"],["pear-duo-pet-210-01","pear-duo-pet-214-01"]];
+// 每期一张。首图取 186-01（累计 554），不是同组的 187-01。
+const pearSet=[
+ ['16-01','梨花','深蓝牛仔裤，裤脚翻一个宽边。','#eef1f4','#385b86'],
+ ['look-901','正面夜巡','深棕包带往肩头靠，露出黑猫的蓝耳尖。','#e8ece6','#495e4e'],
+ ['02-11','酸浆','白T配米白短裤，腰间露一截细皮带。','#f4efe6','#945335'],
+ ['look-860','谁偷吃了','白T扎进工装裙，圆脸猫刚好露在裙腰上方。','#eef0e7','#526343'],
+ ['02-01','眼镜蛇瓶子草','宽腿黑裤配大手袋，胸前留一块蓝天。','#e8eef4','#335b80'],
+ ['look-903','静电炸毛','炭灰褶裙配黑色长靴，浅紫色留给猫。','#f0edf2','#645074'],
+ ['02-02','荷包牡丹','黑夹克敞开穿，让一串红花完整露出来。','#f2ebe7','#8b493e']
+];
+const firstAnchor=.218,stackAnchor=.344,interval=.106;
+const atSheet=n=>stackAnchor+n*interval;
+const coverPoints=[0,firstAnchor,...pearSet.map((_,i)=>atSheet(i))];
+// Map the four corners of the flat artwork to the chest, including perspective.
+function pinArtwork(el,w,h,points){
+ const [[ax,ay],[bx,by],[cx,cy],[dx,dy]]=points;
+ const sx=ax-bx+cx-dx,sy=ay-by+cy-dy;
+ const x1=bx-cx,x2=dx-cx,y1=by-cy,y2=dy-cy,det=x1*y2-x2*y1;
+ if(Math.abs(det)<1e-5)return;
+ const g=(sx*y2-x2*sy)/det,k=(x1*sy-sx*y1)/det;
+ el.style.transform='matrix3d('+[
+   (bx-ax+g*bx)/w,(by-ay+g*by)/w,0,g/w,
+   (dx-ax+k*dx)/h,(dy-ay+k*dy)/h,0,k/h,
+   0,0,1,0,ax,ay,0,1
+ ].join(',')+')';
+}
 
-const features = ["look-691","cat-seven-46","cat-seven-30","pear-duo-pet-203-01","look-687","cat-seven-31","cat-seven-41","look-694","pear-duo-pet-204-01","pear-duo-pet-215-02","pear-duo-pet-211-03","pear-duo-pet-205-01"];
+// Constant speed through the middle, joined to rest with short tangent ramps.
+function glide(a,b,p,r=.11){
+ const u=lim((p-a)/(b-a));
+ if(u<=r)return u*u/(2*r*(1-r));
+ if(u>=1-r)return 1-(1-u)**2/(2*r*(1-r));
+ return (u-r/2)/(1-r);
+}
+const features = ["look-830","02-08","look-938","look-837","look-842","02-06","look-870","02-09","02-05","look-846","02-14","look-838"];
 const indexArt = {
   'four-gentlemen-horizontal':'look-692','cat-seven':'cat-seven-13',
   'pear-duo-pet':'pear-duo-pet-203-01','pear-and-orchid':'16-01',
@@ -5436,23 +5840,25 @@ const indexArt = {
 // The published order breaks ties between issues dated the same day.
 const reading = [...editions].sort((a,b)=>b.date.localeCompare(a.date));
 const wardrobe = [
-  {"key":"slate","title":"灰猫","line":"同一只猫，两条腰线","ids":["cat-seven-37","cat-seven-40"],"tip":"黑短裤配皮带，猫尾巴下留一截白。|换成长裙，放下衣摆，让两层白连起来。","items":["黑短裤，露出皮带","白长裙，放下衣摆"]},
-  {"key":"walk","title":"梨花","line":"从梨花里挑裤子的颜色","ids":["pear-duo-pet-211-03","pear-duo-pet-215-02"],"tip":"照着叶子的绿选短裤，条纹衫系在腰间。|照着花瓣的白选长裤，腋下露一点豹纹。","items":["绿短裤与条纹衫","米白长裤与豹纹包"]},
-  {"key":"ink","title":"梅与竹","line":"卷起裤脚，放下衣摆","ids":["look-691","look-694"],"tip":"红梅配牛仔裤，裤脚翻出一截浅蓝。|墨竹配灰长裤，手插袋，衣角微微翘起。","items":["红梅与翻边牛仔裤","竹叶与灰长裤"]},
-  {key:'orchid',title:'春兰',english:'Wild Orchid',line:'搭在肩上，系在腰间',ids:['16-04','16-05'],
-   tip:'穿橄榄绿短裤，把条纹衫系在腰侧。换成深蓝短裤，就把浅蓝针织衫搭上肩。两边分开一点，给兰叶留出位置。',items:['条纹衫系腰','浅蓝针织披肩']},
-  {key:'pear',title:'梨花',english:'Pear Blossom',line:'给花枝留一点白',ids:['16-03','16-02'],
-   tip:'深蓝帽子配旧牛仔，把白T的一角收进裤腰。换成格裙就把下摆全扎进去，夹克敞到能看见枝头那一朵花。',items:['棒球帽与牛仔裤','灰夹克与格裙']},
-  {key:'maple',title:'翅果',english:'Winged Fruit',line:'从枝头借一点棕',ids:['10-07','10-02'],
-   tip:'白T搭深灰短裤，衣摆放下来，留给翅果一整片白。带包时把棕色手拿包放低一点，别挡住最下面那对小翅膀。',items:['深灰短裤','棕色手拿包']}
+  {key:'night-cat',title:'黑猫',line:'黑猫配长裤还是短裤？',ids:['look-902','look-908'],
+   tip:'配黑长裤，衣摆收进去，露出细皮带。|换沙色短裤，只收前摆，两侧自然垂下。',items:['黑长裤与深棕包','沙色短裤与黄绿包']},
+  {"key":"slate","title":"灰猫","line":"两条腰线，两种穿法","ids":["cat-seven-37","cat-seven-40"],"tip":"配黑短裤，把白T收进裤腰，露出皮带。|换白长裙，让衣摆盖住裙腰，里面加件细条纹长袖。","items":["黑短裤，露出皮带","白长裙，放下衣摆"]},
+  {"key":"walk","title":"梨花","line":"从印花里选裤子的颜色","ids":["pear-duo-pet-211-03","pear-duo-pet-215-02"],"tip":"橄榄绿短裤和叶子同色，条纹衫系在腰间。|换一条米白长裤，花瓣的白就和裤子连上了。","items":["绿短裤与条纹衫","米白长裤与豹纹包"]},
+  {"key":"ink","title":"梅与竹","line":"宽裤脚，松衣摆","ids":["look-691","look-694"],"tip":"红梅配深蓝牛仔裤，裤脚翻个宽边。|墨竹配灰色长裤，衣摆自然盖住裤腰。","items":["红梅与翻边牛仔裤","竹叶与灰长裤"]},
+  {key:'orchid',title:'春兰',english:'Wild Orchid',line:"针织衫搭肩，条纹衫系腰",ids:['16-04','16-05'],
+   tip:"条纹衫系在腰侧，配橄榄绿短裤。|浅蓝针织衫搭在肩上，下面换深蓝短裤。",items:['条纹衫系腰','浅蓝针织披肩']},
+  {key:'pear',title:'梨花',english:'Pear Blossom',line:"同一枝花，两种腰线",ids:['16-03','16-02'],
+   tip:"配旧牛仔裤，白T只收进一角。|配格裙，前摆收进裙腰，灰夹克敞开穿。",items:['棒球帽与牛仔裤','灰夹克与格裙']},
+  {key:'maple',title:'翅果',english:'Winged Fruit',line:"棕色手包放在哪儿",ids:['10-07','10-02'],
+   tip:"白T配深灰短裤，放下衣摆。|手包拿在腰侧，包口低于图案的下沿。",items:['深灰短裤','棕色手拿包']}
 ];
 const photoMap = new Map(editions.flatMap(e=>e.photos.map(p=>[p.id,{e,p}])));
 const topics = {
   '全部':editions.map(e=>e.key),
   '花与植物':['four-gentlemen-horizontal','four-flowers','pear-and-orchid','one-plant','summer-lotus','spring-flowers','rehmannia','wildflowers','pocket-field','field-wind','five-elements-ii'],
-  '猫与伙伴':['cat-street','cat-studio','cat-seven','pear-duo-pet','everyday-birds'],
+  '猫与伙伴':['cats-in-daylight','cats-in-the-studio','cat-street','cat-studio','cat-seven','pear-duo-pet','everyday-birds'],
   '山野与海':['spring-summer-outdoors','powder-snow','river-town','seaside','five-elements'],
-  '日常搭配':['freestyle','pear-and-orchid','cat-street','pear-duo-pet','spring-summer-outdoors']
+  '日常搭配':['cats-in-daylight','cats-in-the-studio','freestyle','pear-and-orchid','cat-street','pear-duo-pet','spring-summer-outdoors']
 };
 const groups=Object.keys(topics);
 const bookmark='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg>';
@@ -5490,7 +5896,7 @@ let dense=false;
 let current = null;
 let hero, saying, enterWatch, homeFeature;
 let rendered = '';
-let gestureCount = 0;
+
 let activeTransition;
 let returnTarget;
 let openedFromPage = false;
@@ -5499,6 +5905,9 @@ history.scrollRestoration = 'manual';
 function photoTag(photo, sizes, eager = false) {
   const base = 'images/' + photo.id;
   const max = Math.min(widthMap[photo.id] || 1080, photo.w);
+  // Fixed sources on the moving stack prevent an image swap on resize.
+  if(sizes===null)return '<img width="'+photo.w+'" height="'+photo.h+'" alt="'+caption(photo)+
+    '" src="'+base+'-s.webp" draggable="false" loading="eager" fetchpriority="'+(photo.id===pearSet[0][0]?'high':'auto')+'">';
   const sources = [540,768].filter(w => w < max).map(w => base + '-w' + w + '.webp ' + w + 'w');
   sources.push(base + '-s.webp ' + max + 'w');
   return '<img width="' + photo.w + '" height="' + photo.h + '" alt="' + caption(photo) +
@@ -5526,63 +5935,146 @@ function issueLink(ed, lead = false, p = front(ed)) {
 
 
 
-const coverLine = ["红梅斜着开，<br>金菊带着花苞。","黑猫歪着头，<br>格子衫系腰间。","两件白T，<br>两条小领巾，<br>同一枝梨花。"];
-const displayName = ["梅兰<br>竹菊","耳朵<br>听见了","一起穿<br>梨花"];
-const frontType='<span>一</span><span>件</span><span>印</span><span>花</span><span class="roman">T</span><span>恤</span>';
-function advanceCover(by) {
-  coverNumber=(coverNumber+by+pairs.length)%pairs.length;
-  showPair(by);
+let leavePrints=()=>{},paintPear=()=>{},advanceCover=()=>{};
+function mountPear(stage){
+ const q=selector=>stage.querySelector(selector),captionBox=q('.pear-caption'),art=q('.pear-print');
+ const word=q('.pear-word'),light=q('.pear-light'),rule=q('.pear-rule');
+ const leaves=[...stage.querySelectorAll('.look-leaf')],meter=q('.pear-meter span'),down=q('.pear-step');
+ const back=q('.prev'),next=q('.next'),last=leaves.length-1;
+ let active=-1,before=0,after=1,staticMode=false,prevP=-1,live=false;
+ const mix=(a,b,t)=>a+(b-a)*t;
+ const setInert=(el,off)=>{if(el.inert!==off)el.inert=off};
+ const alpha=(el,n)=>{const a=String(+n.toFixed(4));if(el.style.opacity!==a)el.style.opacity=a};
+ const move=(el,val)=>{if(el._pose!==val){el.style.transform=val;el._pose=val}};
+ const set=(el,k,val)=>{if(el.style.getPropertyValue(k)!==val)el.style.setProperty(k,val)};
+ // Prepare stable visual layers once. No DOM replacement, layout query or animation cancellation during a handoff.
+ const labels=pearSet.map(([id,name,line,wash,detail],i)=>{
+   const {p,e}=photoMap.get(id);
+   const entry=document.createElement('a');
+   entry.href=albumURL(e);entry.dataset.id=id;entry.className='pear-entry';entry.inert=true;
+   entry.setAttribute('aria-label','查看'+title(e)+'系列');entry.style.setProperty('--detail',detail);
+   entry.innerHTML='<span class="pear-kicker">'+title(e)+'</span><h2>'+name+'</h2><p>'+line+'</p><span class="pear-link">看这一期 '+arrow('up')+'</span>';
+   captionBox.append(entry);
+   const paper=document.createElement('i');paper.style.backgroundColor=wash;light.append(paper);
+   leaves[i].inert=true;
+   const im=leaves[i].querySelector('img');im.decoding='async';im.decode().catch(()=>{});
+   return {entry,paper};
+ });
+ const jumpTo=n=>{
+   if(staticMode){coverNumber=Math.max(0,Math.min(last,n-2));scrollArt();return}
+   if(n>=coverPoints.length){saying.scrollIntoView({behavior:'smooth'});return}
+   const b=stage.getBoundingClientRect(),h=b.height-stage.firstElementChild.offsetHeight;
+   window.scrollTo({top:scrollY+b.top+h*coverPoints[Math.max(0,n)],behavior:'smooth'});
+ };
+ advanceCover=step=>jumpTo(step<0?before:after);
+ back.onclick=()=>advanceCover(-1);next.onclick=()=>advanceCover(1);
+ art.onclick=()=>{down.focus({preventScroll:true});jumpTo(1)};
+ down.onclick=()=>{if(after>=coverPoints.length)saying.scrollIntoView({behavior:staticMode?'instant':'smooth'});else advanceCover(1)};
+ swipe(stage,advanceCover);
+ const pose=(x,y,r=0,k=1)=>'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) rotate('+r.toFixed(3)+'deg) scale('+k.toFixed(5)+')';
+ const edge=[-6.5,4,-4,5.2,-4.8,3.6,0];
+ const dx=[-.109,.084,-.058,.121,-.103,.068,0],dy=[-.034,-.029,.061,.025,.044,-.044,0];
+ const corners=[[452,405],[623,401],[619,506],[458,512]];
+ paintPear=(W,H,phone,reduced,p,fresh,visible)=>{
+   staticMode=reduced;
+   if(reduced&&W>H)phone=false;
+   if(visible!==live){live=visible;stage.classList.toggle('running',live)}
+   if(!fresh&&p===prevP&&!reduced)return;
+   const sw=phone?Math.min(W*.704,H*.35):Math.min(W*.334,H*.534);
+   const sh=sw*4/3,cx=phone?W*.439:W*.264,cy=phone?H*.331:H*.487;
+   const stamp=glide(0,.208,p,.12),grow=glide(.025,firstAnchor,p),spread=glide(firstAnchor,stackAnchor,p,.11);
+   const z=reduced?Math.min(last,coverNumber):Math.max(0,Math.min(last,(p-stackAnchor)/interval));
+   const sheet=Math.floor(z),u=z-sheet,index=Math.round(z);
+   if(fresh){
+     set(stage,'--sheetW',sw+'px');set(stage,'--sheetH',sh+'px');
+   }
+   if(p<stackAnchor||prevP<stackAnchor||fresh){
+     const leave=portion(0,.098,p);
+     alpha(word,1-leave);
+     move(word,'translate3d(0,calc(-50% + '+(leave*.04*H).toFixed(2)+'px),0)');
+     alpha(light,spread);set(captionBox,'--spread',String(+spread.toFixed(4)));
+     const lead=leaves[0];
+     set(lead,'--shade',String(+spread.toFixed(4)));
+     set(lead,'--cover',String(+(1-portion(.197,.218,p)).toFixed(4)));
+     alpha(lead,portion(.087,.164,p));
+     const central=phone?Math.min(W*.985,H*.648):Math.min(W*.715,H*.659);
+     const shotW=mix(central*(.255+.745*grow),sw,spread);
+     const centreX=mix(W*.5,cx,spread),chestY=mix(H*(phone?.483:.493),cy,spread);
+     const lift=1-glide(.109,.192,p,.24);
+     const centreY=chestY-H*(phone?.072:.091)*lift;
+     move(lead,pose(centreX,centreY,0,shotW/sw));
+     const printed=p>=firstAnchor;
+     setInert(art,printed);setInert(captionBox,spread<.35);
+     if(!printed){
+       const w=Math.min(W*(phone?.928:.608),H*(phone?.49:.505)*1060/676),h=w*676/1060;
+       const startX=W*.5,startY=H*(phone?.411:.376);
+       const points=corners.map(([a,b],i)=>[
+         mix(startX+(i===0||i===3?-w:w)*.5,centreX+(a-540)*central/1080,stamp),
+         mix(startY+(i<2?-h:h)*.5,chestY+(b-720)*central/1080,stamp)+Math.sin(stamp*Math.PI)*H*(phone?.023:.031)
+       ]);
+       pinArtwork(art,1060,676,points);
+     }
+     alpha(art,1-portion(.201,firstAnchor,p));
+     setInert(lead,p<.212||index!==0);
+   }
+   // One continuous path per photograph. Frame, return and reverse all sample the same curve.
+   if(fresh||prevP<0||p>=stackAnchor||prevP>=stackAnchor||reduced){
+     // Keep incoming prints to the right of the pile, clear of the type.
+     const run=phone?sw*.795:Math.min(sw*1.18,W*.617-cx-sw*.39);
+     const wash=glide(0,1,u,.16);
+     const turn=glide(.033,.967,u,.14),fade=portion(.168,.832,u);
+     const gap=phone?Math.min(W*.38,H*.15):Math.min(W*.26,H*.37);
+     for(let i=0;i<leaves.length;i++){
+       const el=leaves[i],{entry,paper}=labels[i];
+       const offset=i-z;
+       if(i===0&&p<stackAnchor){
+         // The lead photograph is still following the print.
+       }else if(offset>0){
+         const t=glide(-.08,1,1-offset,.13);
+         const opacity=portion(0,.243,1-offset);
+         alpha(el,opacity);
+         move(el,pose(cx+run*(1-t),cy+sh*.012*(1-t),1.25*(1-t),.963+.037*t));
+       }else{
+         const behind=-offset;
+         const f=.68*glide(0,1.2,behind,.22)+.32*glide(0,4,behind,.18);
+         alpha(el,1);
+         move(el,pose(cx+sw*dx[i]*f,cy+sh*dy[i]*f,edge[i]*f,1-.038*f));
+       }
+       const visible=i===0?p>=.212:offset<.918;
+       setInert(el,!visible||offset< -1);
+       const now=i===sheet,coming=i===sheet+1;
+       const ink=now?1-fade:coming?fade:0;
+       alpha(entry,ink);
+       setInert(entry,ink<.24);
+       if(now||coming){
+         move(entry,'translate3d(0,'+((coming?1-turn:-turn)*gap).toFixed(2)+'px,0)');
+       }
+       alpha(paper,now?1:coming?wash:0);
+     }
+     set(rule,'--fill',String(+((1+z)/leaves.length).toFixed(4)));
+   }
+   if(index!==active){meter.textContent=pad(index+1);active=index;coverNumber=index}
+   // The arrow targets the adjacent composition, even halfway between two photos.
+   const epsilon=1.6/(flow.geometry?.heroLen||4000);
+   before=reduced?index+1:coverPoints.findLastIndex(k=>k<p-epsilon);
+   after=reduced?index+3:coverPoints.findIndex(k=>k>p+epsilon);
+   if(after<0)after=coverPoints.length;
+   if(before<0)before=0;
+   const cue=after===1?'看上身':after===2?'看穿搭':after>=coverPoints.length?'向下看':'下一张';
+   if(down.firstElementChild.textContent!==cue)down.firstElementChild.textContent=cue;
+   const noBack=reduced?index===0:p<=epsilon;
+   if(back.disabled!==noBack)back.disabled=noBack;
+   const noNext=after>=coverPoints.length;
+   if(next.disabled!==noNext)next.disabled=noNext;
+   prevP=p;
+ };
+ leavePrints=()=>{paintPear=()=>{};advanceCover=()=>{};resetFlow()};
 }
-async function showPair(by=0){
-  const place=hero, seq=++gestureCount, i=coverNumber;
-  const [one,two]=pairs[i], book=photoMap.get(one).e;
-  const photos=[one,two].map((id,k)=>{
-    const {p,e}=photoMap.get(id), span=document.createElement('span');
-    span.innerHTML=linkTo(e,'fold-image '+(k?'mate':'lead'),photoTag(p,'(max-width:760px) 95vw, 51vw',true),p);
-    const a=span.firstElementChild;
-    a.setAttribute('aria-label',title(e)+'，'+caption(p));
-    return a;
-  });
-  const current=place.querySelector('.exposure');
-  if(by)await Promise.all(photos.map(a=>a.firstElementChild.decode().catch(()=>{})));
-  if(seq!==gestureCount||place!==hero||!place.isConnected)return;
-  const rack=document.createElement('div');
-  rack.className='exposure';
-  rack.append(...photos);
-  const stage=place.querySelector('.fold-stage');
-  const captionBox=place.querySelector('.fold-type');
-  place.dataset.issue=book.key;place.dataset.slot=i;
-  if(current){
-    place.querySelectorAll('.replaced').forEach(node=>node.remove());
-    if(!motion.matches){
-      current.className='replaced';current.inert=true;
-      current.querySelectorAll('[data-id]').forEach(a=>a.removeAttribute('data-id'));
-      setTimeout(()=>current.remove(),850);
-    }else current.remove();
-  }
-  stage.insertBefore(rack,captionBox);
-  captionBox.innerHTML=linkTo(book,'feature-title','<h2>'+displayName[i]+'</h2><p>'+coverLine[i]+'</p><span class="inline textlink">看这一期 '+arrow('up')+'</span>',photoMap.get(one).p);
-  const titleLink=place.querySelector('.plate-label');
-  titleLink.innerHTML='<span>'+pad(i+1)+'<em> / </em>'+pad(pairs.length)+'</span><strong>'+title(book)+'</strong>'+arrow('up');
-  titleLink.href=albumURL(book);titleLink.dataset.id=one;
-  if(by){
-    history.replaceState({...history.state,coverNumber:i},'',location.href);
-    if(!motion.matches){
-      const cut=by>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
-      photos.forEach((a,n)=>{
-        const anim={duration:735,delay:n*45,easing:'cubic-bezier(.74,0,.16,1)',fill:'backwards'};
-        a.animate([{clipPath:cut},{clipPath:'inset(0 0 0 0)'}],anim);
-        a.firstElementChild.animate([{transform:'scale(1.12) translateX('+by*4+'%)'},{transform:'none'}],{...anim,duration:910});
-      });
-      for(const label of [captionBox.firstElementChild,titleLink.querySelector('strong')])label.animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:510,delay:130,fill:'backwards',easing:'ease-out'});
-    }
-  }
-  scrollArt();
-}
+
 function swipe(surface, advance) {
   let start, didMove = false;
   surface.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+    if (!e.isPrimary || e.button !== 0 || e.target.closest('button:not(.pear-print)')) return;
     start = {x:e.clientX, y:e.clientY};
     didMove = false;
   });
@@ -5662,8 +6154,13 @@ function savedPage() {
     <p>在系列里点照片上的收藏图标，就能在这台设备上再找到它。</p>
     <a class="inline textlink" href="#editions">浏览所有系列 ${arrow()}</a></div>`}</section>`;
 }
+const noteGroup=i=>i<4?[0,1,2,3]:[4,5,6];
+function nextNote(i){
+  const group=noteGroup(i);
+  return wardrobe[group[(group.indexOf(i)+1)%group.length]];
+}
 function noteTabs() {
-  return `<div class="note-tabs" aria-label="选择印花">${wardrobe.map((w,i)=>Math.floor(noteIndex/3)!==Math.floor(i/3)?'':`<button data-note="${i}" aria-pressed="${i===noteIndex}">${w.title}</button>`).join('')}</div>`;
+  return `<div class="note-tabs" aria-label="选择印花">${wardrobe.map((w,i)=>!noteGroup(noteIndex).includes(i)?'':`<button data-note="${i}" aria-pressed="${i===noteIndex}">${w.title}</button>`).join('')}</div>`;
 }
 function notePair(full=false) {
   const w=wardrobe[noteIndex];
@@ -5724,12 +6221,13 @@ function bindNotes(full=false) {
   });
 }
 const study = [
-  {"detail":"cat-seven-37","idea":"猫尾巴下，留一截白。","body":"我喜欢猫尾巴沿着脚边绕回来的那一弯。扎衣摆时，先找到尾巴最低的地方，再把衣服往外松一点，别让皮带贴住它。","next":"cat-seven-40"},
-  {"detail":"pear-duo-pet-215-02","idea":"把包带挪到花枝外面。","body":"梨花探出了蓝色的边。短肩带顺着袖子垂下去，豹纹只在手臂和白T之间露出一小块，花枝就能从头看到尾。","next":"pear-duo-pet-211-03"},
-  {"detail":"look-694","idea":"灰绿还可以再淡一点。","body":"看竹叶背后那片浅灰。挑裤子时，我顺着这层底色往深处选，让最深的一笔墨落在胸前。","next":"look-691"},
-  {detail:'16-05',idea:'让兰叶从白色里长出来。',body:'我喜欢这几片细叶，弯出去的一笔比花还宽。把披肩的两边分开，落在袖口附近，叶尖就能完整地露出来。',next:'16-04'},
-  {detail:'16-03',idea:'看一看花枝伸向哪边。',body:'梨花从左边横着伸出来，花梢探出了蓝色的方框。穿夹克的时候，我会把衣襟拉开一点，让人看得见花枝的两头。',next:'pear-duo-pet-203-01'},
-  {detail:'10-02',idea:'一根细枝，一只棕包。',body:'翅果的颜色很淡，细枝却是棕的。我从这里挑了包的颜色。拿在腰侧，手臂和包口刚好从图案下面经过。',next:'10-03'}
+  {detail:'look-901',idea:'包带和猫耳朵之间',body:'背上单肩包，看看包带和耳尖之间有没有留白。把包带往肩头挪一点，蓝色的耳尖就能完整露出来。',next:'look-908'},
+  {"detail":"cat-seven-37","idea":"衣摆收到哪儿","body":"灰猫的尾巴一直绕到前爪边。扎好衣摆后，往外松一点，让猫尾巴和皮带之间留出一截白。","next":"cat-seven-40"},
+  {"detail":"pear-duo-pet-215-02","idea":"花和豹纹怎么配","body":"两种图案隔开一点就好。豹纹包用短肩带，夹在腋下，只露出一小块花纹，胸前的梨花仍然看得完整。","next":"pear-duo-pet-211-03"},
+  {"detail":"look-694","idea":"墨竹配哪种灰","body":"看竹叶后面那层灰绿。裤子选深几度的灰，上下颜色相近，最深的一笔墨还在胸前。","next":"look-691"},
+  {detail:'16-05',idea:"给兰叶留出宽度",body:"最长的兰叶向外弯，伸得比花朵远。披在肩上的针织衫分开些，让两只袖子顺着肩头垂下，叶尖就露出来了。",next:'16-04'},
+  {detail:'16-03',idea:"夹克敞开多少",body:"这幅梨花比蓝色的底框宽。试穿外套时，先看看两边的枝梢。衣襟再往外让一点，整根花枝就看全了。",next:'pear-duo-pet-203-01'},
+  {detail:'10-02',idea:"从细枝挑包的颜色",body:"翅果的颜色淡，枝条的棕色却很清楚。手包跟着枝条选棕色，袜子用浅绿，和翅果边缘的一点绿相配。",next:'10-03'}
 ];
 function noteOffset(offsetMast=true) {
   const detail=$('.note-story');
@@ -5741,7 +6239,7 @@ function noteOffset(offsetMast=true) {
 function noteStory() {
   const w=wardrobe[noteIndex],s=study[noteIndex],{e,p}=photoMap.get(s.next);
   const detail=photoMap.get(s.detail).p;
-  const more=$('.more-notes'), next=wardrobe[(noteIndex<3?0:3)+(noteIndex+1)%3];
+  const more=$('.more-notes'), next=nextNote(noteIndex);
   more.href='#wear='+next.key;
   more.innerHTML='<span>下一篇手记</span><strong>'+next.title+' · '+next.line+'</strong>'+arrow();
   $('.note-story').innerHTML=`<div class="crop-art" data-id="${s.detail}">${photoTag(detail,'85vw')}</div>
@@ -5750,12 +6248,12 @@ function noteStory() {
 }
 function wearPage(key) {
   noteIndex=Math.max(0,wardrobe.findIndex(e=>e.key===key));
-  page.innerHTML=`<article class="wear"><div class="note-pair">${notePair(true)}</div><div class="note-story"></div><a class="more-notes" href="#wear=${wardrobe[(noteIndex<3?0:3)+(noteIndex+1)%3].key}"></a></article>`;
+  page.innerHTML=`<article class="wear"><div class="note-pair">${notePair(true)}</div><div class="note-story"></div><a class="more-notes" href="#wear=${nextNote(noteIndex).key}"></a></article>`;
   noteStory();
   bindNotes(true);
 }
 
-const closerLooks=[["look-699","金菊","右边还有一枚花苞。",49.2,54.25,56],["cat-seven-29","灰猫","耳朵比脸还宽。",54.1,53.3,54.5],["pear-duo-pet-202-02","梨花","花枝探出了蓝天。",27.7,44.8,39.5]];
+const closerLooks=[["look-842","正面夜巡","黑猫耳边的一笔蓝。",53.5,50.2,31.5],["02-14","酸浆","半边红果，半边细网。",49.3,46.2,29.7],["look-870","谁偷吃了","嘴边的两团白。",50.4,50,34]];
 function homeDetail([id,label,line,x,y,width]){
   const {p,e}=photoMap.get(id);
 
@@ -5775,6 +6273,7 @@ function outfitPlate(id,i){
 
 const outfitDrift=(()=>{
   const narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+  let wallWatch=null,nearWall=false;
   let grid=null, previousY=0, impulse=0, offset=0, frame=0, last=0, limit=0, lift=0;
   function reset(){
     if(frame)cancelAnimationFrame(frame);
@@ -5786,8 +6285,18 @@ const outfitDrift=(()=>{
   }
   function bind(){
     reset();
+    wallWatch?.disconnect();nearWall=false;
     grid=document.querySelector('.outfit-grid');
     if(!grid)return;
+    wallWatch=new IntersectionObserver(entries=>{
+      if(!grid||!grid.isConnected)return;
+      for(const row of entries){
+       if(row.target!==grid)continue;
+       nearWall=row.isIntersecting;
+       if(!nearWall)reset();else previousY=scrollY;
+      }
+    },{rootMargin:'150px 0px'});
+    wallWatch.observe(grid);
     const w=grid.clientWidth/(narrow.matches?2:4);
     limit=narrow.matches ? Math.min(30,w*.124,innerHeight*.05) :
       Math.min(86,w*.182,innerHeight*.097);
@@ -5810,7 +6319,7 @@ const outfitDrift=(()=>{
   function sample(){
     const y=scrollY, delta=y-previousY;
     previousY=y;
-    if(!grid||!limit||!delta||motion.matches||box.open||menu.open||document.hidden)return;
+    if(!nearWall||!grid||!limit||!delta||motion.matches||box.open||menu.open||document.hidden)return;
     const r=grid.getBoundingClientRect();
     if(r.bottom<-limit||r.top>innerHeight+limit||Math.abs(delta)>innerHeight*1.35){
       reset();return;
@@ -5831,7 +6340,7 @@ const outfitDrift=(()=>{
   window.addEventListener('pagehide',reset);
   document.addEventListener('visibilitychange',reset);
   motion.addEventListener('change',reset);
-  return {bind,reset};
+  return {bind,reset,unbind(){reset();nearWall=false;wallWatch?.disconnect();grid=null}};
 })();
 function wallTop(index=-1){
   const wall=document.querySelector('.outfit-wall');
@@ -5841,28 +6350,38 @@ function wallTop(index=-1){
     (index<0?0:Math.max(mast.offsetHeight,(innerHeight-el.offsetHeight)/2))));
 }
 function homepage(){
- if(noteIndex>=3)noteIndex=0;
+ if(noteIndex>=4)noteIndex=0;
  const leaf=photoMap.get('cat-seven-52').p;
  page.innerHTML=`
- <section class="frontispiece" aria-label="精选封面">
-  <div class="fold-stage">
-   <h1 class="cut-type" aria-label="一件印花T恤"><span class="letter-run" aria-hidden="true">${frontType}</span></h1>
-   <div class="fold-type" aria-live="polite"></div>
-   <div class="cut-type trace" aria-hidden="true"><span class="letter-run">${frontType}</span></div>
-   <div class="fold-foot">
-    <a class="plate-label" aria-live="polite"></a>
-    <button class="unfold" aria-label="展开这一组照片"><span>展开</span>${arrow()}</button>
-    <div class="turn-pair"><button class="prev" aria-label="上一组封面">${arrow('back')}</button><button class="next" aria-label="下一组封面">${arrow()}</button></div>
+ <section class="pear-stage" aria-label="七款印花穿搭">
+  <div class="pear-window">
+   <div class="pear-light" aria-hidden="true"></div>
+   <h1 class="pear-word" aria-label="一件印花T恤">一件<span>印花</span><i>T</i>恤</h1>
+   <button class="pear-print" aria-label="看梨花印到白T上"><img src="images/print-pear.webp" alt="横枝伸出蓝色画面的梨花印花" width="1060" height="676" fetchpriority="high" draggable="false"></button>
+   <div class="pear-stack">${pearSet.map(([id],i)=>{
+    const {p,e}=photoMap.get(id);
+    return linkTo(e,'look-leaf',photoTag(p,null,true),p)
+   }).join('')}</div>
+   <div class="pear-caption" aria-label="当期介绍"></div>
+   <div class="pear-foot">
+    <div class="pear-meter" aria-label="精选进度"><span>01</span><i class="pear-rule"></i><span class="faint">07</span></div>
+    <button class="pear-step"><span>看上身</span>${arrow()}</button>
+    <div class="pear-turn"><button class="prev" aria-label="上一步" disabled>${arrow('back')}</button><button class="next" aria-label="下一步">${arrow()}</button></div>
    </div>
   </div>
  </section>
- <section class="byline">
-  <div class="photographer"><span class="ink-star">${bloom}</span><span>尘思羽<br>服装摄影师</span></div>
+ <section class="byline" aria-labelledby="brand-claim">
+  <h2 class="brand-claim" id="brand-claim"><span>做好一件印花<span class="latin">T</span>恤</span><span>专注基础款穿搭</span></h2>
   <div class="origin-text">
-   <h2>做好一件印花T恤，<br>专注基础款穿搭。</h2>
-   <p>拍了这么多衣服，每到春夏，我最难挑的还是一件印花T恤。干脆自己来做。从哪儿开始呢？我想起读大学时的一个念头，想把小时候田边的花草穿在身上。</p>
-   <a href="#about" class="inline textlink">关于我 ${arrow('up')}</a>
+   <p>一条常穿的牛仔裤，能配多少种印花？<br>从一枝梨花到一只金眼黑猫，每一期都能看到印花的细节，也能看到整套穿搭。</p>
+   <a href="#about" class="owner-link">${bloom}<span>品牌主理人　尘思羽</span>${arrow('up')}</a>
   </div>
+ </section>
+ <section class="note-pair" aria-label="白T的两种穿法">${notePair()}</section>
+ <section class="outfit-wall" id="looks" aria-labelledby="outfit-heading">
+  <div class="outfit-head"><h2 id="outfit-heading">穿搭一览<sup>${pad(features.length)}</sup></h2>
+   <a class="inline textlink" href="#editions">全部 ${editions.length} 期 ${arrow()}</a></div>
+  <div class="outfit-grid">${features.map(outfitPlate).join('')}</div>
  </section>
  <section class="leaf-chapter" aria-labelledby="blue-leaf">
   <div class="leaf-frame">
@@ -5877,19 +6396,13 @@ function homepage(){
    </div>
    <div class="leaf-write">
     <div class="leaf-line">${bloom} 快露馅了</div>
-    <h3>叶子合上了，<br>爪子还在外面。</h3>
-    <p>远看是两片绿叶，夹着一点橘色。<br>凑近看，叶缝里有只眼睛正盯着你。</p>
-    <p>我最喜欢那只搭在叶沿上的白爪子。<br>像是再过一秒，它就要把叶子扒开。</p>
+    <h3>两片叶子，<br>一只白爪。</h3>
+    <p>橘猫藏在两片绿叶之间。<br>露出一只眼，还搭着一只白爪。</p>
+    <p>这件白T配浅色长裤。<br>腰包斜系在一侧，留出叶尖的位置。</p>
     <a class="textlink inline" data-id="cat-seven-52" href="#collection=cat-seven">看《猫的七种样子》 ${arrow('up')}</a>
    </div>
   </div>
  </section>
- <section class="outfit-wall" id="looks" aria-labelledby="outfit-heading">
-  <div class="outfit-head"><h2 id="outfit-heading">穿搭一览<sup>${pad(features.length)}</sup></h2>
-   <a class="inline textlink" href="#editions">全部 ${editions.length} 期 ${arrow()}</a></div>
-  <div class="outfit-grid">${features.map(outfitPlate).join('')}</div>
- </section>
- <section class="note-pair" aria-label="白T的两种穿法">${notePair()}</section>
  <section class="inspect-eight" aria-label="近看三幅印花">
   <div class="inspection-title"><h2>再靠近一点</h2><span>${bloom} 印花细节</span></div>
   <div class="triptych">${closerLooks.map(homeDetail).join('')}</div>
@@ -5902,12 +6415,12 @@ function homepage(){
   <div class="filters" role="group" aria-label="按主题筛选">${groups.map(k=>`<button>${k}</button>`).join('')}</div>
   <div class="gallery"></div>
  </section>`;
- hero=$('.frontispiece');saying=$('.byline');homeFeature=$('.leaf-chapter');
- showPair();swipe(hero,advanceCover);
- $('.turn-pair .prev').onclick=()=>advanceCover(-1);
- $('.turn-pair .next').onclick=()=>advanceCover(1);
- const skip=section=>{const box=section.getBoundingClientRect();window.scrollTo({top:scrollY+box.bottom-section.firstElementChild.offsetHeight,behavior:motion.matches?'instant':'smooth'})};
- $('.unfold').onclick=()=>{if(!hero.classList.contains('opened'))skip(hero);else saying.scrollIntoView({behavior:motion.matches?'instant':'smooth'})};
+ hero=$('.pear-stage');saying=$('.byline');homeFeature=$('.leaf-chapter');
+ const skip=(section,progress=1)=>{
+   const b=section.getBoundingClientRect(),range=b.height-section.firstElementChild.offsetHeight;
+   window.scrollTo({top:scrollY+b.top+range*progress,behavior:motion.matches?'instant':'smooth'});
+ };
+ mountPear(hero);
  const showFull=whole=>{
   homeFeature.classList.toggle('whole',whole);
   for(const btn of homeFeature.querySelectorAll('.leaf-reel button'))btn.setAttribute('aria-pressed',String(whole));
@@ -6099,146 +6612,162 @@ function bindSeries(){
 function aboutPage() {
   page.innerHTML=`<article class="about">
     <section class="letter">
-      <div class="about-copy"><span class="kicker">关于我</span>
-      <h1>我是尘思羽，<br>一位服装摄影师。</h1>
-      <p>每年春夏选衣，最头疼的就是选印花T恤。</p>
-      <p>印花T恤很多，但总是很难选到一件印花好看、版型合身、材质舒适，上身好看、好穿、好搭的印花T恤。</p><p>我想解决这个问题，所以决定自己尝试做。</p>
-      <a class="inline textlink" href="#wear">看我怎么搭配 ${arrow()}</a></div>
+      <div class="about-copy"><span class="kicker">品牌主理人</span>
+      <h1>我是尘思羽</h1>
+      <p>每年春夏，我都很难挑到一件合意的印花T恤。图案得喜欢，穿着得舒服，配一条常穿的牛仔裤就好看。</p>
+      <p>这就是我开始做这个品牌的原因。把版型和面料选好，再把印花做得丰富些，让你能按自己的喜好挑。</p>
+      <p>我也做服装摄影。拍衣服时，近景和全身照要放在一起看。近看能看清榆钱薄薄的边，退后几步，才知道这件白T配深灰短裤好不好看。</p>
+      <a class="inline textlink" href="#wear">看日常穿搭 ${arrow()}</a></div>
       <div class="about-art">${artLink('10-02','frame','(max-width:760px) 100vw, 47vw',true)}
        <span>《枝上春色》 · 虚拟上身</span></div>
     </section>
     <section class="memory"><div class="memory-photos">${artLink('10-03','frame','(max-width:760px) 58vw, 31vw')}
          ${artLink('10-06','frame','(max-width:760px) 38vw, 20vw')}</div>
-      <div class="about-copy"><span class="kicker">最早的一颗种子</span><h2>放学路上的小玩意儿</h2>
-      <p>读大学时，我有过一个念头，想把小时候田野边的野花野草做成印花，穿在身上。</p><p>以前只是想想，现在我想把它实现出来。</p>
-      <a class="inline textlink" href="#collection=pocket-field">看那串榆钱怎么画上白T ${arrow()}</a></div>
+      <div class="about-copy"><span class="kicker">印花的来处</span><h2>放学回家的路</h2>
+      <p>小时候，放学回家要经过一片片田地和菜园。每天走的都是同一条路，换个季节，路边的野菜和野花就不一样了。</p>
+      <p>上大学时我就想，要是把路边这些花草印在T恤上，会是什么样？</p>
+      <p>后来做了《放学路上的小玩意儿》这一期。第一组上身图出来，我最喜欢的那件白T，画的是一串榆钱。</p>
+      <a class="inline textlink" href="#collection=pocket-field">翻开这一期 ${arrow()}</a></div>
     </section></article>`;
 }
 
-
-
-
 const folios = {
+ 'cats-in-daylight':{
+   ink:'#465945',paper:'#e9ece4',opener:'一件黑猫白T，树下配黑长裤，海边换沙色短裤。',
+   still:['look-938',51,50,36],subject:'黑猫耳边的蓝和金色眼睛',title:'黑色里藏了一点蓝',
+   lines:['远看是两只尖耳朵，一双金色的眼睛。走近看，猫脸的一边还有一抹蓝，顺着耳尖一直画到眼角。','配深色肩包时，把包带放在肩头。胸前这一小块白，刚好把猫耳朵和包带隔开。'],
+   pair:['look-902','look-908'],aside:'look-901',second:'衣摆收多少',
+   end:'树下这套把白T收进黑色长裤，露出一条细皮带。到了海边，沙色短裤刚到膝盖，前摆松松地搭在裤腰上。肩上换只黄绿色的包，和猫眼的颜色呼应。'
+ },
+ 'cats-in-the-studio':{
+   ink:'#344f5a',paper:'#e8edef',opener:'黑猫、圆脸猫、像素猫，先认出哪一只？',
+   still:['look-860',47.8,51,49],subject:'猫的白嘴巴和粉鼻子',title:'嘴边的两团白',
+   lines:['这只猫的脸画得很圆。两团白毛挤在粉鼻子下面，眼睛悄悄往旁边瞟。我们给它取名《谁偷吃了》。','配橄榄绿工装裙，衣摆收进去。换一条浅色长裤，帽檐和裤子选相近的米色，肩上多了一只珊瑚色的小包。'],
+   pair:['look-830','look-842'],aside:'look-870',second:'两件白T，两条牛仔裤',
+   end:'浅蓝宽腿裤配像素猫，帽子也选蓝色。换成黑猫，牛仔裤的颜色深一点，腰间系一块同色方巾，蓝色就从猫耳朵延伸到了裤腰。'
+ },
  'pear-duo-pet': {
-   ink:'#3e5872',paper:'#e9edf0',opener:'两个人穿同款很容易。轮到小狗，我先想到了夏天。',
+   ink:'#3e5872',paper:'#e9edf0',opener:"两个人和一只狗穿同款，一枝梨花要画多大？",
    still:['pear-duo-pet-202-02',26.5,45,47], subject:'梨花伸出蓝色方框',
-   title:'白T上，怎么看清白花？',
-   lines:['我给梨花留了一小块蓝天。白色的花瓣靠着蓝，边缘一下就清楚了。','再看枝头。细枝从左边进来，最外面几片花瓣已经探出了画框，落在衣服本来的白色里。'],
+   title:"两件白T并排看",
+   lines:["配宽腿牛仔裤，衣摆自然放下。配黑色五分裤，前摆收起一角，裤腰的位置就高了一些。","两件衣服的穿法不同，胸前都有一枝白梨花。最外侧的几片花瓣越过蓝底，和白T连在一起。"],
    pair:['pear-duo-pet-210-01','pear-duo-pet-214-01'],aside:'pear-duo-pet-215-02',
-   second:'小狗的同款，是条领巾。',end:'人都穿短袖了，再给小狗套件衣服，夏天得多热？我把那枝梨花缩小，移到一方短领巾上。金毛戴米白的，边牧戴浅灰的。走近些，才发现它们也穿了同款。'
+   second:"领巾上的小号梨花",end:"把梨花缩小，放在小狗的三角巾上。金毛戴米白的，边牧戴浅灰的。夏天出门，换条领巾就能和身边的人穿同款。"
  },
  'spring-flowers': {
-   ink:'#694766',paper:'#efe9ed',opener:'一张二月兰的照片，我裁了两遍。两种取景，我都想留下。',
+   ink:'#694766',paper:'#efe9ed',opener:"同一枝二月兰，深紫T上看整枝，白T上看花瓣。",
    still:['09-11',51,48,40],subject:'二月兰的花和花苞',
-   title:'先留一整枝。',lines:['一朵开着，一朵侧过脸，旁边还有没打开的花苞。眼睛顺着花梗走过去，恰好停了三次。','这张我最后选回了最早的画法，叫《一枝三拍》。把花放在深紫色上，梗退到暗处，淡紫的花瓣浮了起来。'],
-   pair:['09-04','09-06'],counter:'09-09',aside:'09-02',second:'再走近，只剩四片花瓣。',end:'另一张叫《穿过纸瓣》。我让一朵花占满画面，弯梗从最下面那片花瓣穿出来。外面罩件深绿短袖，敞开的两条衣襟，又替它取了一次景。'
+   title:"一枝花的三种样子",lines:["《一枝三拍》保留了花梗。一朵正开着，一朵侧过来，旁边还有没开的花苞。","这幅用深紫色T恤做底。花梗的暗部和衣服融在一起，几片淡紫色花瓣就更清楚了。下身配浅褐色长裤。"],
+   pair:['09-04','09-06'],counter:'09-09',aside:'09-02',second:"走近看花瓣",end:"《穿过纸瓣》把花朵放大，浅紫花瓣上穿过几道深色的弯线。外面罩一件深绿短袖，前襟敞开，两侧的衣襟刚好框住这串花。"
  },
  'pocket-field': {
-   ink:'#865332',paper:'#f0eade',opener:'小时候放学路上，有些东西叫得出名字，有些只记得怎么玩。你还认得这一串吗？',
+   ink:'#865332',paper:'#f0eade',opener:"枝头有榆钱，翻起的叶子底下有朵小黄花。这一期，画的是放学路上常见的小东西。",
    still:['10-02',51,44,56],subject:'三枚相叠的榆钱',
-   title:'像花瓣，其实是榆钱。',lines:['读大学时，我就想把小时候田边的野花野草穿在身上。画《枝上春色》时，最舍不得丢的是枝头那三枚薄得透光的翅果。','你看，一枚的边刚好盖住下一枚。杏粉透过浅黄，挨着一点青绿，叠得越多，颜色越深。'],
-   pair:['10-06','10-09'],aside:'10-07',second:'真正的小花，藏在叶子里。',end:'《风翻蓝叶》的第一稿里，叶子是酒红和橄榄绿的。我很喜欢叶缝里的那朵小黄花，却没想穿它出门。后来，叶子换成雾蓝，硬折角也卷松了。再找找右下角，那点黄还在。'
+   title:"枝上的榆钱",lines:["《枝上春色》里，细枝从左向右伸展，小小的翅果挂在左边，右边的三枚叠在一起。","每片都薄得透光，浅黄和杏粉叠起来的地方带着一点青绿。配深灰短裤，棕色手包放在腰侧，颜色和细枝相近。"],
+   pair:['10-06','10-09'],aside:'10-07',second:"叶子换成雾蓝",end:"《风翻蓝叶》最初用酒红和橄榄绿。图里那朵小黄花很讨喜，整幅画放到T恤上，颜色却重了。后来把叶子改成雾蓝，折角画得更圆，小黄花还在右下角。"
  },
  'pear-and-orchid':{
-   ink:'#415b4d',paper:'#e9ede5',opener:'白T上要留多少蓝天？梨花留了一方，春兰一点也没留。',
-   still:['16-03',50,44,56],subject:'越过边缘的梨花',title:'花枝越过了相纸的边。',lines:['我喜欢照片里那种没拍全的树。只进来半截枝条，余下的部分，反倒让人忍不住往画外看。','梨花也试了这个办法。蓝天到边就停，细枝接着长出去。隔着几步看，枝头那一小簇白花和衣身连在了一起。'],
-   pair:['16-04','16-05'],aside:'16-02',wear:'orchid',second:'春兰的蓝，穿在了肩上。',end:'拿走底色，兰叶弯过去的地方就透出了白T。要是还想留一点蓝，把浅蓝的针织衫搭上肩，或者把深蓝条纹系在腰间。'
+   ink:'#415b4d',paper:'#e9ede5',opener:"同样是白T，梨花背后有一方蓝天，春兰只留下花和叶。",
+   still:['16-03',50,44,56],subject:'越过边缘的梨花',title:"画到蓝天外面",lines:["白花落在白T上，花瓣的边容易看不清。衬一小块蓝色，几朵挨在一起的梨花就分开了。","蓝底画到枝梢前停下。上面的花苞和右边的小花伸出画面，穿外套时，衣襟敞到刚好看见花枝两头。"],
+   pair:['16-04','16-05'],aside:'16-02',wear:'orchid',second:"春兰怎么叠穿",end:"兰叶向两侧弯，叶片之间透出衣服本来的白。条纹衫系在腰侧，或者把浅蓝针织衫搭在肩头，前面两端分开些，叶尖就能完整露出来。"
  },
  'four-flowers':{
-   ink:'#405b80',paper:'#e8ecf3',opener:'我想把四种花放进同一片蓝天。画到最后，先找了一枝梨花当尺子。',
-   still:['01-01',50,46,51],subject:'蓝天下的绣球花',title:'四扇一样大的窗。',lines:['在白T上排这四幅画，我选了梨花那一幅的尺寸做参照。窗一样大，往里看的距离却可以不同。','绣球挨得最近，一小朵贴着一小朵，几乎把蓝天占满。花球下面，两片绿叶刚好撑住它。'],
-   pair:['01-05','01-06'],aside:'01-02',second:'一朵往上开，一枝横着长。',end:'给菊花的长梗多留一截，它就能在蓝天里站直。换成梨花，我想要横向的风。后来又做了一件白T，让这枝花干脆长到蓝天外面去。',related:'pear-and-orchid',bridge:'看看越过画框的梨花'
+   ink:'#405b80',paper:'#e8ecf3',opener:"四幅一样大的蓝天。绣球占了大半幅，春兰只在叶间露出几朵。",
+   still:['01-01',50,46,51],subject:'蓝天下的绣球花',title:"用梨花定尺寸",lines:["四件白T并排时，先用梨花那幅定下蓝底的大小。换成绣球、春兰和菊花，画面里的远近各不相同。","绣球看得最近。淡紫色的花瓣挤成一团，下方还有一朵离得稍远，细梗连着两片绿叶。"],
+   pair:['01-05','01-06'],aside:'01-02',second:"花梗决定取景",end:"菊花保留了一截长梗，黄色的花头朝上。梨枝从左边伸过来，蓝天里散着几片白花瓣。后来再画梨花，枝梢越过了这块蓝底。",related:'pear-and-orchid',bridge:'看看越过画框的梨花'
  },
  'powder-snow':{
-   ink:'#93562f',paper:'#f0eae0',opener:'粉雪扬起来，人快看不见了。还好，那只橙色手套举得够高。',
-   still:['05-01',51,43,35],subject:'粉雪里的手套和板头',title:'雪里有人招手。',lines:['画面里一只手举高，另一只手压低，宽宽的板头从雪雾里冲出来。这个姿势，我想连同前面那团雪一起留下。','最难画的是白。往外飞的碎雪越来越轻，到最后几粒，就让衣服接着往下画。'],
-   pair:['05-05','05-03'],aside:'05-01',second:'把雪山穿进短袖的季节。',end:'山脊那件，外面搭一件蓝开衫，领口空出来。换成招手的小人，我只在脖子边系一条窄巾。离手套最远的地方，棕鞋和酒红袜又露出了一点暖色。'
+   ink:'#93562f',paper:'#f0eae0',opener:"一只橙色手套露在雪面上，往下才看见滑手和板头。",
+   still:['05-01',51,43,35],subject:'粉雪里的手套和板头',title:"白T上的白雪",lines:["滑手一只手举高，另一只手压低。黑色板头已经冲出雪面，身子还有一半埋在粉雪里。","板头附近的雪点最密，越向外越稀。画到边缘，白T本身就是雪地。"],
+   pair:['05-05','05-03'],aside:'05-01',second:"领口留给谁",end:"山脊那件配蓝开衫，敞开穿，露出山脚下的细雪道。滑手这件配窄方巾，结偏向一侧，垂下来的巾角正好避开橙色手套。"
  },
  'everyday-birds':{
-   ink:'#24636c',paper:'#e5edeb',opener:'鸟停在原地，怎么把它画得像在动？我选了它低头理羽毛的那一刻。',
-   still:['08-03',50,44,38],subject:'低头理羽的虎皮鹦鹉',title:'先看蓝羽毛，再找脑袋。',lines:['虎皮鹦鹉把头埋进翅膀，背和尾羽连成了一道弧。第一眼像一片蓝叶，看到那只眼睛，才知道它在忙什么。','我给它取名《把蓝色理齐》。衣服留成很浅的米白，几层蓝绿羽毛的边缘就分开了。'],
-   pair:['08-05','08-03'],aside:'08-04',second:'一只收起翅膀，一只正转弯。',end:'家燕一边翅膀扬起来，另一边压得很低。它向上飞的那一侧，我喜欢把肩膀空出来。省掉背包带，燕子就多了一截天空。'
+   ink:'#24636c',paper:'#e5edeb',opener:"理羽毛的虎皮鹦鹉收起翅膀，转弯的家燕把双翼张开。",
+   still:['08-03',50,44,38],subject:'低头理羽的虎皮鹦鹉',title:"几层不同的蓝",lines:["《把蓝色理齐》画的是虎皮鹦鹉低头理羽毛。嘴藏在翅膀里，背部和尾羽连成一道弧线。","浅青、湖蓝和深蓝一层层叠在一起。米白T配白色长裤，整套最浓的颜色都在这几片羽毛上。"],
+   pair:['08-05','08-03'],aside:'08-04',second:"沿着燕尾看",end:"家燕转弯时，一边翅膀扬起，另一边压低，两根尾羽斜着伸出去。白T的前摆收进灰裤腰，露出一截黑腰带，颜色和翅尖一样深。"
  },
  'four-gentlemen-horizontal':{
-   ink:'#963c33',paper:'#f1eae3',opener:'把镜头横过来，梅兰竹菊也能有电影里的宽银幕吗？',
-   still:['look-692',51,48,55],subject:'横幅里的梅枝与花苞',title:'梅枝从画外进来。',lines:['先是一段深色的枝，斜着穿过来。红梅有的朝向镜头，有的只露出侧面。顺着枝条再往右看，还剩几粒没开的花苞。','竖着取景，枝梢那几粒花苞就得裁掉。为了留住它们，我把画面往两侧拉开。'],
-   pair:['look-694','look-699'],aside:'look-687',second:'同一块横幅，竹和菊怎么放？',end:'竹竿往上走，走到一半被画面截住，叶子却往两边伸。轮到菊花，我干脆贴近，让金色的长瓣往四面打卷，只给旁边那朵小的留一点地方。'
+   ink:'#963c33',paper:'#f1eae3',opener:"梅枝横着伸，竹竿竖着长。四幅印花用了同样的横构图。",
+   still:['look-692',51,48,55],subject:'横幅里的梅枝与花苞',title:"梅枝要留多长",lines:["红梅从画面左下角斜着伸进来。开得最大的一朵偏在左边，细枝一路向右，末梢还有几粒花苞。","如果只取盛开的那一朵，花苞就会被裁掉。把画面横过来，一根枝上能同时看到花开的几个阶段。"],
+   pair:['look-694','look-699'],aside:'look-687',second:"竹取一节，菊取一朵",end:"墨竹截取竹竿中间的一段，长叶向两侧伸展。金菊把一朵花放大到几乎占满画面，右边留着一枚花苞。白T配灰长裤或黑短裤，胸前的颜色就足够了。"
  },
  'cat-seven':{
-   ink:'#875525',paper:'#f4ecd9',opener:'猫听见动静，先转过来的是一只耳朵。只画这一瞬间，能省掉多少笔？',
-   still:['cat-seven-13',53,52,52],subject:'黑猫的一高一低两只耳朵',title:'鼻子和嘴，都省了。',lines:['黄底上留一块黑。一只耳朵立着，一只往旁边偏，再让两只眼睛一起看向画外。','我把它叫作《耳朵听见了》。听到了什么，留给穿这件衣服的人去猜。'],
-   pair:['cat-seven-52','cat-seven-46'],aside:'cat-seven-37',second:'藏得再好，还是露了馅。',end:'两片大叶子几乎把橘猫挡住了。再看一眼叶沿，那儿还搭着一只白爪子。另两只猫挤在花里，鼻尖碰在一起，尾巴高高地翘着。'
+   ink:'#875525',paper:'#f4ecd9',opener:"先看到一对尖耳朵，再看到一双往旁边瞧的眼睛。",
+   still:['cat-seven-13',53,52,52],subject:'黑猫的一高一低两只耳朵',title:"少画两笔的黑猫",lines:["《耳朵听见了》没有画鼻子和嘴。两只耳朵一高一低，眼珠也偏向一边，已经能看出猫在留意身旁的动静。","退到能看见整套衣服的位置，亮黄的底色把耳朵的轮廓衬得很清楚。腰间再系一件红格衬衫，图案依然好认。"],
+   pair:['cat-seven-52','cat-seven-46'],aside:'cat-seven-37',second:"一只爪和两张脸",end:"《快露馅了》里，两片绿叶挡住了橘猫的大半张脸，叶沿上搭着一只白爪。《蹭过去》画了两只猫，鼻尖凑在一起，两条尾巴往相反的方向弯。"
  },
  'one-plant':{
-   ink:'#8f4d35',paper:'#f2eae1',opener:'这一期给自己出的题只有四个字，一株植物。拿掉整座花园，什么样的轮廓还能让人记住？',
-   still:['02-02',50,49,45],subject:'垂下来的荷包牡丹',title:'花把枝条压弯了。',lines:['我先看见一条低下来的弧线。再顺着它数过去，一颗，两颗，都是倒挂的小荷包。','把这一串红放进一小方天蓝里。穿上黑夹克，前襟只消敞开一点，就能看到花从上面垂下来。'],
-   pair:['02-01','02-13'],aside:'02-11',second:'一顶兜帽，一盏小灯。',end:'眼镜蛇瓶子草从底下看，像一顶弯下来的兜帽。酸浆要等到外壳只剩细脉，里面那颗红果才像忽然亮起来。两件放在一起，我先看轮廓，再猜名字。'
+   ink:'#8f4d35',paper:'#f2eae1',opener:"三株植物配同一方蓝天，沿着轮廓就能认出来。",
+   still:['02-02',50,49,45],subject:'垂下来的荷包牡丹',title:"一串倒挂的花",lines:["荷包牡丹的花梗弯成一道弧。靠近叶子的几朵已经开了，越往枝梢走，花苞越小。","整枝花竖着排在胸前。外面加件黑夹克，前襟敞开一点，就能露出完整的一串红。"],
+   pair:['02-01','02-13'],aside:'02-11',second:"蓝底露在哪里",end:"眼镜蛇瓶子草的顶端弯下来，弯口处留着一片蓝。酸浆只画了半边完整的外壳，另一半透出细脉和红果。下身选米白褶裤，橙红尤其显眼。"
  },
  'freestyle':{
-   ink:'#733e3e',paper:'#eee7e5',opener:'同一把伞，在水面上又开了一次。换条裙子，那一点橘红还会跑到第三个地方。',
-   still:['03-03',51,47,46],subject:'《伞下渡口》的船与水中倒影',title:'把一条河放到炭灰色上。',lines:['《伞下渡口》里，船上那把伞是完整的。到了水里，一点橘红被波纹切成了好几小截。','底衫换成炭灰色，河岸暗下去，船和倒影反倒容易找了。'],
-   pair:['03-04','03-03'],aside:'03-01',second:'从船上借一点红。',end:'灰短裤、灰袜子，整身的暖色都在那条船上。换成酒红裙，再把浅蓝衬衫搭在臂弯，水和伞的颜色就从胸前一路延续到了裙边。',related:'river-town',bridge:'沿着这条河往上游看'
+   ink:'#733e3e',paper:'#eee7e5',opener:"同一件炭灰T，配灰短裤和酒红裙，分别用了画里的两种颜色。",
+   still:['03-03',51,47,46],subject:'《伞下渡口》的船与水中倒影',title:"渡口的那抹橘红",lines:["《伞下渡口》里，深蓝的伞挨着船舷。穿橘红衣服的人伸出手，水面上也有几道断开的红色倒影。","把这幅画放在炭灰T上，河水和衣服的底色接近，离远一点，最先认出来的是那件橘红色的衣服。"],
+   pair:['03-04','03-03'],aside:'03-01',second:"穿一身灰，或加点红",end:"灰短裤比上衣浅一些，下摆放出来，配深灰长袜，整身的暖色都在画里。换酒红裙时，把前摆略收进去，臂弯里那件浅蓝衬衫正好配伞面的蓝。",related:'river-town',bridge:'看《河镇四时》'
  },
  'summer-lotus':{
-   ink:'#526531',paper:'#eceee3',opener:'这片荷叶后来又改了一次。添的东西很小，藏在叶子底下。',
-   still:['04-04',53,49,41],subject:'荷叶金边下的一截弯柄',title:'一小截弯柄。',lines:['先留下的是翻起来的金边，还有从中间散开的青绿叶脉。叶子有了，我却总觉得它悬在半空。','第二稿，把叶柄接到背面，只让它从前沿露出一小截。再看那条金边，像是刚刚被托起来。'],
-   pair:['04-01','04-06'],aside:'04-05',second:'把一池荷拆开来看。',end:'莲蓬只占白T上一小块地方，靠近才能一粒粒数出青籽。粉色的花朝一侧开，旁边留着一大片白。看花、看叶，原来要站在不同的距离。'
+   ink:'#526531',paper:'#eceee3',opener:"荷花、荷叶、莲蓬分开画。最费心的一笔，藏在荷叶背面。",
+   still:['04-04',53,49,41],subject:'荷叶金边下的一截弯柄',title:"叶背的一截弯柄",lines:["《翻金边》第一稿画了卷起的叶缘。青绿的叶脉向外散开，叶子翻过来的地方露出一层金黄。","第二稿只在叶背添了一小截弯柄。再看这片叶子，就能分清哪边高、哪边低了。"],
+   pair:['04-01','04-06'],aside:'04-05',second:"莲蓬小，荷花大",end:"小幅莲蓬印在胸口，白T自然垂在黑裙外。粉荷花横着展开，前摆一角收进深灰裤腰，花瓣和腰线之间仍有一大片白。"
  },
  'river-town':{
-   ink:'#845044',paper:'#f1e9e1',opener:'燕子离花瓣还有多远？我把河镇的春天，留在了它们之间那一点白里。',
-   still:['06-11',51,43,53],subject:'燕子和粉花之间的空隙',title:'快要碰到了。',lines:['这张叫《擦花》。第二稿里，燕子和粉花之间还隔着一小段白。把这点空隙填上，飞过去的感觉也就停了。','所以我让它一直空着。衣服一动，这段距离好像也跟着变。'],
-   pair:['06-09','06-01'],aside:'06-04',second:'夏天落定，冬天亮了灯。',end:'红蜻蜓已经在翻起的荷叶上停稳。等镜头退到巷子口，雪盖住了屋顶，一盏灯把小半条巷子照暖了。河镇四时，我想留下的是这些很短的瞬间。'
+   ink:'#845044',paper:'#f1e9e1',opener:"同一个河镇，春天看燕子，夏天看荷叶，秋冬再看屋顶和街巷。",
+   still:['06-11',51,43,53],subject:'燕子和粉花之间的空隙',title:"燕子和花之间",lines:["《擦花》里，燕子从左边飞来，粉色花枝从右侧斜伸出来。翅尖离花瓣还差一点。","画到第二稿，这一小段白仍然留着。要是把两边接上，燕子就像停在了枝头。"],
+   pair:['06-09','06-01'],aside:'06-04',second:"从荷塘到雪巷",end:"夏天的《荷上停针》在一片绿里藏了只红蜻蜓，米白T配深色牛仔裤。冬天的《雪巷开灯》换成浅蓝底，米色长裤和棕包呼应窗里的暖黄。"
  },
  'seaside':{
-   ink:'#276375',paper:'#e3edf0',opener:'冲浪板上有两个乘客。一个忙着压低重心，另一个已经站到最前面看海了。',
-   still:['07-11',51,39,38],subject:'同一块冲浪板上的人与狗',title:'站在板头的是狗。',lines:['《同板借力》里，后面的人弯下膝盖，把手往前伸。前面那只狗站得倒很稳。','两道蓝色的身影下面，只留一条橙红的板。远远看，先是那条亮线，走近了才看清是谁在冲浪。'],
-   pair:['07-07','07-09'],aside:'07-12',second:'浪一卷，就成了逗号。',end:'到了《浪上的逗号》，人和狗一起缩进一道弯浪里。另一件干脆把镜头让给小狗，板头翘起来，海面只剩脚下一小片。'
+   ink:'#276375',paper:'#e3edf0',opener:"一人一狗同乘一块冲浪板。侧面看，站在最前面的是狗。",
+   still:['07-11',51,39,38],subject:'同一块冲浪板上的人与狗',title:"前后只差半块板",lines:["《同板借力》里，人在后面屈膝伸手，狗站在翘起的板头。两个深蓝色的身影，脚下是一道橙红。","配蓝色牛仔短裤时，上衣自然垂下来。胸前的浪花和裤子的蓝之间，隔着一段暖白。"],
+   pair:['07-07','07-09'],aside:'07-12',second:"换个角度看浪",end:"从上方看，《浪上的逗号》里的一人一狗缩进了弯浪里。到了《板头看海》，画面只留小狗和脚下的一小片海水，暖白T配浅棕裤子。"
  },
  'rehmannia':{
-   ink:'#67405c',paper:'#eee6e9',opener:'这株地黄，越画细，花反而越难找。后来我把颜色全拿掉，先退回黑白。',
-   still:['11-04',52,44,54],subject:'低垂的地黄花与深色叶丛',title:'花要亮，先把叶子压暗。',lines:['从花口一路往下看，底下是几层很重的叶子。有了那一片暗，垂下来的花才一点点亮起来。','把这个明暗关系留下，再试杏黄、靛蓝和粉色。三件放在一起，我最喜欢那件粉的。'],
-   pair:['11-05','11-06'],aside:'11-04',second:'同一根花茎，换两条短裤。',end:'杏黄花旁边有大片深绿，我顺着叶子挑了橄榄绿短裤。靛蓝那件就配水洗牛仔，裤子的蓝浅一些，花口的深蓝才是第一眼。'
+   ink:'#67405c',paper:'#eee6e9',opener:"同一株地黄，三个配色。第一步却是把颜色都拿掉。",
+   still:['11-04',52,44,54],subject:'低垂的地黄花与深色叶丛',title:"先分清花和叶",lines:["地黄花朝下开，花口和叶子挨得很近。最初把叶脉画得太细，缩到胸前的大小，花反而不容易看清。","先用黑白稿拉开明暗，压深叶丛，把花口留亮。再加回颜色，淡粉色的花也能从深叶子里分出来。"],
+   pair:['11-05','11-06'],aside:'11-04',second:"换颜色，也换短裤",end:"杏黄那件配橄榄绿短裤，取的是叶子的颜色。靛蓝配浅一度的水洗牛仔。淡粉这件，把深绿留给手袋，短裤就选深灰。"
  },
  'five-elements':{
-   ink:'#a44226',paper:'#f3e8df',opener:'要让人认出一颗蛇莓，最费心的地方，是果子表面那些小点。',
-   still:['12-01',50,30,37],subject:'蛇莓的红果与短圆点',title:'小点一斜，就像草莓了。',lines:['第一稿把果子上的小点画成了一排排斜长的痕迹。单看红色很漂亮，放大一看，却容易叫错名字。','我又回到近照里，把它们改短、改圆，大小也错落开。现在往后退，灰T上先跳出来的是一整个红圆。'],
-   pair:['12-08','12-21'],aside:'12-12',second:'圆的旁边，试一条长线。',end:'另一件白T上，几道蓝色的线斜着往上挑。换成深色T，细细的黄绿枝条一节一节长出来。隔着几步看，这一组先认出的是形状，再是颜色。'
+   ink:'#a44226',paper:'#f3e8df',opener:"灰T上这颗红果是蛇莓。它和草莓的区别，画在了一个个小点上。",
+   still:['12-01',50,30,37],subject:'蛇莓的红果与短圆点',title:"把小点画圆",lines:["第一稿里，红果表面的小点又斜又长，画出来更像草莓。再对着近照看，蛇莓表面是一粒粒圆圆的突起。","改稿时把小点画短、画圆，大小错开。离远看是一颗饱满的红果，走近才看得见表面的颗粒。"],
+   pair:['12-08','12-21'],aside:'12-12',second:"圆点以外的形状",end:"细长的蓝线斜着排在白T上，下面配一条深蓝长裤。换成炭灰T，明亮的黄绿色聚成一簇，搭条浅色牛仔裤，远看也能认出它的轮廓。"
  },
  'five-elements-ii':{
-   ink:'#52642f',paper:'#ecedde',opener:'这株植物叫阿尔泰银莲花。我选来做印花的部分，恰好没有花。',
-   still:['13-03',50,28,35],subject:'银莲花叶尖之间的缝隙',title:'留一圈叶尖。',lines:['拿掉地面，也拿掉旁边挤过来的叶子，才发现这一圈嫩绿伸得这么远。','叶子深深浅浅地裂开，米白的衣底从缝里透出来。我又挑了一只深绿色的布袋，放到离它很远的手边。'],
-   pair:['13-05','13-14'],aside:'13-10',second:'花开的时候，先换底色。',end:'浅紫的花放在米白上，边缘很轻。橙红的花放到藏蓝上，隔着半条街也能看到。底色一换，同样一件圆领T，挑裤子的心情都不一样。'
+   ink:'#52642f',paper:'#ecedde',opener:"画阿尔泰银莲花，这件米白T只取了叶子。",
+   still:['13-03',50,28,35],subject:'银莲花叶尖之间的缝隙',title:"从上往下看",lines:["一圈嫩叶从中间向外伸展，叶尖又分成更细的小片。把周围的草和地面去掉，叶子交错的地方就清楚了。","叶片之间透出米白的衣底。配深灰短裤，手里提一只深绿色布袋，同样是绿，深浅刚好错开。"],
+   pair:['13-05','13-14'],aside:'13-10',second:"浅底和深底",end:"浅紫花配米白T和炭灰长裤，远看只见一小片淡紫。橙红花换上藏蓝底，轮廓更醒目，下身配浅卡其裤子。"
  },
  'wildflowers':{
-   ink:'#8b393e',paper:'#efe5e5',opener:'白花和红花摆在一起，很难猜到，它们画的都是虎耳草。',
-   still:['14-01',50,30,33],subject:'鲸尾般的两枚长花瓣与红点',title:'先看下面那两片白。',lines:['一片宽，一片细，向下垂得很长。藏蓝色的底子把它们衬出来，上面那几粒红点就容易被错过。','再往脚下看。灰裤子只露出一截酒红色的袜子，正好把花上的红点又提了一遍。'],
-   pair:['14-05','14-01'],aside:'14-09',second:'这回让红点站到前面。',end:'另一种画法把长瓣收短，让红色占了大半朵花。深蓝底上最抢眼的那两笔白，到了灰T上，成了几条细细的分界。'
+   ink:'#8b393e',paper:'#efe5e5',opener:"一朵虎耳草，换了两种画法。藏蓝T上先看到白，灰T上先看到红。",
+   still:['14-01',50,30,33],subject:'鲸尾般的两枚长花瓣与红点',title:"两片长花瓣",lines:["虎耳草下面两片花瓣格外长，一宽一窄。上方几片小花瓣上，还散着细细的红点。","藏蓝色把两片长白瓣衬得很亮。搭配时用了灰裤子，只在裤脚下露一小截酒红袜，和花上的小红点相呼应。"],
+   pair:['14-05','14-01'],aside:'14-09',second:"把红点放大",end:"灰T这版把长瓣收短，放大了花瓣上的红色斑纹。原来占了大半幅的白，现在只剩几道细边。深色牛仔裤下，鞋子也换成酒红色。"
  },
  'field-wind':{
-   ink:'#335c77',paper:'#e8ecec',opener:'小时候在湖北的田埂上见过一种白花。名字叫不上来，倒记得花顶很平，像撑开的一把伞。',
-   still:['15-02',50,42,45],subject:'蓝线勾出的伞形花冠',title:'一把伞里，还有许多小伞。',lines:['我把记得最清楚的花冠放大，只留一小截弯茎。沿着蓝线往上走，每一根细枝的尽头，都又分出一把小小的伞。','现在还叫不准它的名字。隔了这么久，先回到衣服上的，倒是那条被风吹弯的线。'],
-   pair:['15-02','15-01'],second:'稍微侧过身，风就来了。',end:'正面看，花顶平平地铺开。人一转身，花冠顺着衣服的弧度往一边去。我把这两张都留下了。'
+   ink:'#335c77',paper:'#e8ecec',opener:"湖北田埂边有种白花，名字没记住，倒记得花顶像一把平平的小伞。",
+   still:['15-02',50,42,45],subject:'蓝线勾出的伞形花冠',title:"一把伞里有几把伞",lines:["从花茎往上，一根分成好几枝。到了枝头，每一小簇花又撑开一把更小的伞。","这幅印花只用蓝线，保留平展的花冠和底下一截弯茎。枝条之间的空隙，直接露出T恤的米白色。"],
+   pair:['15-02','15-01'],second:"正面和侧面",end:"花冠横着铺在胸前，从正面能看清两端的宽度。稍微侧过身，一端顺着衣服转过去，弯茎就更显眼了。两张图里配的都是蓝色牛仔裤。"
  },
  'cat-studio':{
-   ink:'#6d5344',paper:'#efebe5',opener:'人把目光移开了，胸前的灰猫还在看你。',
-   still:['look-749',54,51,43],subject:'灰猫的耳尖与弯尾',title:'把表情留给猫。',lines:['这张叫《三绺卷毛》。两只耳朵张开，身体收得很窄，到了尾巴尖又绕回来。','我喜欢它坐得这么端正。白T下摆松松地收进裤腰，灰猫像是刚好坐在那根编绳上。'],
-   pair:['look-744','look-747'],aside:'look-753',second:'眯起眼睛，或者睁得溜圆。',end:'橘猫打了个哈欠，眼睛挤成两条缝，还露出小牙。黄底上那只黑猫却把眼睛睁得很圆。背景和白T都很安静，只是换了个表情。'
+   ink:'#6d5344',paper:'#efebe5',opener:"给猫画肖像，有的要从耳朵画到尾巴，有的只要一张脸。",
+   still:['look-749',54,51,43],subject:'灰猫的耳尖与弯尾',title:"从耳尖到尾巴",lines:["灰猫坐着，两只大耳朵向外张，尾巴贴着前爪绕回来。《三绺卷毛》在白T上占了一条窄窄的竖幅。","这件配浅色裤子，前摆只收一边。把腰间的绳结放在侧面，尾巴下面就空出来了。"],
+   pair:['look-744','look-747'],aside:'look-753',second:"两种表情",end:"橘猫打哈欠，眼睛眯成两条缝。黑猫正相反，一双圆眼睛格外醒目。短裤选深蓝，长裤选黑色，和鲜亮的橘黄搭在一起都很利落。"
  },
  'cat-street':{
-   ink:'#344c65',paper:'#e8ebef',opener:'这只猫原来趴在花里。改到第四稿，它才站了起来。',
-   still:['look-765',53,49,51],subject:'抬头追着叶尖的黑猫',title:'只让一只爪子离开地面。',lines:['上一稿的花枝和颜色我都想留，偏偏猫趴着，像快睡着了。于是让它站起身，抬起头，再把一只前爪提起来。','叶尖还在原来的地方。现在看过去，好像下一秒，那片叶子就会动。'],
-   pair:['look-762','look-764'],aside:'look-763',second:'帽子和牛仔裤都不换。',end:'深蓝帽子先和花枝里的猫碰上了颜色。换到黄底那件，帽子安静下来，视线落在胸前那块亮黄上。出门前只换一件白T，差别就在这里。'
+   ink:'#344c65',paper:'#e8ebef',opener:"同一顶深蓝帽子，两件猫咪白T。隔着一条街，哪只猫更好认？",
+   still:['look-765',53,49,51],subject:'抬头追着叶尖的黑猫',title:"花丛里的前爪",lines:["花枝里的猫最初是趴着的。改到第四稿，它站了起来，抬头去看叶尖。","一只前爪还悬着，底下露出一点白。少了这道缝，走到一半的姿势就变成了站定。"],
+   pair:['look-762','look-764'],aside:'look-763',second:"换一块黄底",end:"花枝这件，蓝黑的猫、帽子和牛仔裤颜色相近。换成黄底黑猫，先看到的是胸前那块亮黄。深蓝帽子、翻边牛仔裤和棕鞋，两件都能配。"
  },
  'spring-summer-outdoors':{
-   ink:'#435d62',paper:'#e6ebeb',opener:'把白T从棚里带到湖边，再往山上走。画面里多了那么多颜色，胸前的图案还看得见吗？',
-   still:['look-776',50,54,45],subject:'百合花之间碰头的两只猫',title:'湖边最暖的地方。',lines:['蓝灰色的水一直铺到肩后。最暖的颜色，留在胸前两只猫碰头的地方。','这张叫《蹭过去》。几朵百合夹在猫和尾巴之间，最下面那点茶棕，刚好和腰带接上了。'],
-   pair:['look-769','look-776'],second:'走到山上，蓝天有了两层。',end:'一层在山脊后面，另一层在梨花背后，只占白T上很小的一方。枝头越过蓝色的边，像要伸进后面那片山里。'
+   ink:'#435d62',paper:'#e6ebeb',opener:"湖边的白T配浅米色，到了山上，换一条深灰裤子。",
+   still:['look-776',50,54,45],subject:'百合花之间碰头的两只猫',title:"棕色腰带配哪只猫",lines:["《蹭过去》里的两只猫一深一浅，鼻尖快碰到一起了。换到湖边，水面是蓝灰色，猫身上的橘黄就格外显眼。","白T配浅米色长裤，棕色腰带跟着右边那只猫选。衣摆收进裤腰，花和腰带之间还留着一截白。"],
+   pair:['look-769','look-776'],second:"山里的白梨花",end:"在山上，远处有树、有岩石，胸前的白花很容易被忽略。梨花背后的蓝底就派上了用场，花瓣靠着蓝色，边缘看得很清楚。"
  }
 };
 
 
 
 const pagePlans = {
+ 'cats-in-daylight':{form:'fitting',section:'reverse',ending:'aside',paper:'#edf0e8',duo:['look-903','look-901'],note:'正面夜巡',endNote:'树下与海边',views:[['look-902','黑长裤与棕色肩包'],['look-908','沙色短裤与黄绿色肩包']]},
+ 'cats-in-the-studio':{form:'diptych',section:'essay',ending:'paired',paper:'#263d44',light:true,duo:['look-838','look-860'],note:'谁偷吃了',endNote:'两种蓝',views:[['look-830','待机玩家'],['look-842','正面夜巡']]},
  'pear-duo-pet':{form:'company',section:'margin',ending:'companions',paper:'#f8f6f1',duo:['pear-duo-pet-203-01','pear-duo-pet-214-01'],
    note:'一枝梨花',endNote:'金毛与边牧',views:[['pear-duo-pet-210-01','米白领巾',29,67,50],['pear-duo-pet-214-01','浅灰领巾',34,68,50]]},
  'spring-flowers':{form:'diptych',section:'reverse',ending:'aside',paper:'#332639',light:true,duo:['09-06','09-04'],
@@ -6253,9 +6782,9 @@ const pagePlans = {
  'powder-snow':{form:'velocity',section:'reverse',ending:'offset',paper:'#e6e9ea',inset:['05-01','扬起的粉雪',51,43,28],
    note:'一只橙色手套',endNote:'山脊与雪道',views:[['05-05','山脊'],['05-03','雪道']]},
  'everyday-birds':{form:'flight',section:'essay',ending:'aside',paper:'#e5efee',duo:['08-04','08-05'],note:'把蓝色理齐',endNote:'家燕与鹦鹉',views:[['08-05','扬起的翅膀'],['08-03','收起的翅膀']]},
- 'four-gentlemen-horizontal':{form:'cinema',section:'strip',ending:'column',paper:'#22241f',light:true,near:'看四件白T',far:'回到宽银幕',
+ 'four-gentlemen-horizontal':{form:'cinema',section:'strip',ending:'column',paper:'#22241f',light:true,near:'看四件白T',far:'看四幅横画',
    note:'梅枝',endNote:'竹叶与菊瓣',plates:[['look-692','梅',50,48.4,47],['look-687','兰',53.5,49,53],['look-694','竹',49.7,49,46],['look-699','菊',49,54.4,51]]},
- 'cat-seven':{form:'poster',section:'reverse',ending:'menagerie',paper:'#f2bd3d',note:'耳朵听见了',endNote:'七个瞬间',views:[
+ 'cat-seven':{form:'poster',section:'reverse',ending:'menagerie',paper:'#f2bd3d',note:'耳朵听见了',endNote:'猫的不同姿态',views:[
    ['cat-seven-13','耳朵听见了',54,53,53],['cat-seven-29','三绺卷毛 · 正面',54,54,52],['cat-seven-37','三绺卷毛 · 侧面',52,49,52],['cat-seven-46','蹭过去',49,34,27],
    ['cat-seven-52','快露馅了',56,50,52],['cat-seven-30','灰猫与灰牛仔',48,34,34],['cat-seven-40','灰猫与白长裙',52,35,36]]},
  'one-plant':{form:'herbarium',section:'essay',ending:'column',paper:'#eeeade',note:'荷包牡丹',endNote:'两种轮廓',
@@ -6274,10 +6803,10 @@ const pagePlans = {
  'five-elements-ii':{form:'flight',section:'margin',ending:'paired',paper:'#e9ebda',duo:['13-01','13-03'],note:'阿尔泰银莲花',endNote:'花与底色',views:[['13-05','浅紫与米白'],['13-14','橙红与深蓝']]},
  'wildflowers':{form:'diptych',section:'essay',ending:'aside',paper:'#252937',light:true,duo:['14-01','14-05'],note:'虎耳草',endNote:'红花与白花',
    views:[['14-05','灰底的红花'],['14-01','深蓝底的白花',50,30,32]]},
- 'field-wind':{form:'herbarium',section:'strip',ending:'solo',paper:'#ebefeb',note:'湖北的田埂',endNote:'风吹过来'},
+ 'field-wind':{form:'herbarium',section:'strip',ending:'solo',paper:'#ebefeb',note:'湖北的田埂',endNote:'同一件米白T'},
  'cat-studio':{form:'portraiture',section:'essay',ending:'paired',paper:'#eee7dc',note:'三绺卷毛',endNote:'两副表情',duo:['look-744','look-747'],
    views:[['look-744','打哈欠'],['look-747','睁圆了眼睛']]},
- 'cat-street':{form:'fitting',section:'reverse',ending:'aside',paper:'#e5e9ea',duo:['look-764','look-762'],note:'叶尖动了一下',endNote:'蓝帽子与两件白T',views:[['look-763','黄底黑猫'],['look-765','花枝里的黑猫']]},
+ 'cat-street':{form:'fitting',section:'reverse',ending:'aside',paper:'#e5e9ea',duo:['look-764','look-762'],note:'花枝里的猫',endNote:'蓝帽子与两件白T',views:[['look-763','黄底黑猫'],['look-765','花枝里的黑猫']]},
  'spring-summer-outdoors':{form:'landscape',section:'margin',ending:'solo',paper:'#2e4440',light:true,duo:['look-776','look-769'],note:'湖边 · 蹭过去',endNote:'山上 · 梨花',views:[['look-769','山脊边的花枝',48,46,53]]}
 };
 
@@ -6291,12 +6820,12 @@ function albumPage(ed,state) {
   const next=reading[(reading.indexOf(ed)+1)%reading.length];
   const [closeID,x,y,span]=f.still,detail=get(closeID);
   const prev=state.from || '#editions';
-  const labels={'#looks':'返回穿搭','#home':'返回首页','#about':'关于尘思羽','#saved':'我的收藏','#editions':'系列索引'};
+  const labels={'#looks':'返回穿搭','#home':'返回首页','#about':'关于品牌','#saved':'我的收藏','#editions':'系列索引'};
   const back=prev.startsWith('#wear')?'穿搭手记':prev.startsWith('#collection=')?'上一篇':labels[prev]||'系列索引';
   const chapter=String(reading.indexOf(ed)+1).padStart(2,'0');
   const look=(p,cls,slot,eager=false,mark=true)=>`<div class="look ${cls}"><a class="photo-open" data-id="${p.id}"
     href="${albumURL(ed)}&look=${ed.photos.indexOf(p)+1}" aria-label="放大查看${caption(p)}">${photoTag(p,slot,eager)}</a>${mark?bookmarkButton(p):''}</div>`;
-  const host=ed.key==='pocket-field'?'maple':ed.key==='pear-and-orchid'?(lead.id==='16-05'||lead.id==='16-04'?'orchid':'pear'):ed.key==='pear-duo-pet'?'walk':ed.key==='cat-seven'?'slate':ed.key==='four-gentlemen-horizontal'?'ink':null;
+  const host=ed.key==='cats-in-daylight'?'night-cat':ed.key==='pocket-field'?'maple':ed.key==='pear-and-orchid'?(lead.id==='16-05'||lead.id==='16-04'?'orchid':'pear'):ed.key==='pear-duo-pet'?'walk':ed.key==='cat-seven'?'slate':ed.key==='four-gentlemen-horizontal'?'ink':null;
   const worn=wardrobe.find(w=>w.key===host);
   const related=editions.find(e=>e.key===f.related);
   const readMore=related?linkTo(related,'inline textlink',f.bridge+' '+arrow('up')):worn?`<a class="textlink inline" href="#wear=${worn.key}">${worn.title} · 穿搭手记 ${arrow('up')}</a>`:'';
@@ -6330,20 +6859,31 @@ function albumPage(ed,state) {
   };
   const backLink='<a class="return inline" href="'+route+'">'+arrow('back')+back+'</a>';
   const meta='<div class="edition-meta">'+backLink+'<time datetime="'+ed.date+'">'+ed.date.replaceAll('-',' . ')+'</time></div>';
-  const heading='<header class="book-title"><p lang="en">'+englishText(english)+'</p><h1 aria-label="'+name+'" class="'+(name.length>5?'many':'')+'">'+heroName+'</h1></header>';
+  const heading='<header class="book-title">'+(english?'<p lang="en">'+englishText(english)+'</p>':'')+'<h1 aria-label="'+name+'" class="'+(name.length>5?'many':'')+'">'+heroName+'</h1></header>';
   const introForLook={
-    'cat-seven-52':'叶子快合上时，橘猫忘了收好一只爪子。换一件白T，又是另一副神情。',
-    'cat-seven-29':'先看那对大耳朵，再看耳朵之间的一小撮卷毛。换个角度，还能认出它吗？',
-    'cat-seven-37':'正面看耳朵，侧面看尾巴。换个角度，灰猫就换了个样子。',
+    'look-901':'树影下，两只猫的轮廓很不一样。黑猫竖着两只尖耳朵，浅紫色那只炸开了一圈毛。',
+    'look-902':'黑猫配黑色长裤，炸毛猫配炭灰褶裙。再往下看，黑猫到了海边换了一套穿法。',
+    'look-938':'海边的天光落在白T上，黑猫耳朵旁边那抹蓝就更显眼了。',
+    'look-837':'黑色长裤和黑色猫耳朵上下呼应。换身浅色，看看另一只猫的表情。',
+    'look-870':'圆脸猫穿在白T上，配一顶米色帽子和一只珊瑚色小包。',
+    'look-903':'一圈浅紫的毛向四面炸开。配炭灰色褶裙和黑靴，胸前这点紫在树影下很显眼。',
+    'look-830':'一格格像素拼出一只蓝灰色的猫。帽子选深蓝，宽腿牛仔裤选浅蓝。',
+    'cat-seven-52':'橘猫藏进两片绿叶里，只露出一只眼和搭在叶沿的白爪。',
+    'cat-seven-29':'灰猫正面坐着，耳朵张得很开，中间露出三绺卷毛。',
+    'cat-seven-37':'灰猫转过身，细长的尾巴绕到脚边。配黑短裤，尾巴下留一截白。',
     'cat-seven-40':'白T和长裙连成一片，灰猫的尾巴刚好在中间打了个弯。',
-    'cat-seven-46':'两只猫靠在一起。顺着它们的尾巴看过去，橘色一直落到裙腰。'
+    'cat-seven-46':'两只猫凑在一起，竖起的尾巴分在两侧。裙腰选了和猫相近的棕色。'
   };
-  const dek='<p class="deck">'+phrases(introForLook[lead.id] || (lead.id==='09-02'?'先看白T上的紫云英。再看旁边这枝二月兰，同一张照片，我裁出了两个春天。':f.opener),17)+'</p>';
+  const dek='<p class="deck">'+phrases(introForLook[lead.id] || (lead.id==='09-02'?'紫云英配水洗牛仔短裤。再看二月兰，白底和深紫底各有一种画法。':f.opener),17)+'</p>';
   const shortcuts='<div class="read-options"><button class="inline begin">读印花故事 <span aria-hidden="true">↓</span></button><button class="inline direct-looks">图集 '+total+' 张 <span class="panes" aria-hidden="true"></span></button></div>';
   const letter='<div class="lettering">'+meta+'<div class="headline">'+heading+dek+'</div>'+shortcuts+'</div>';
   const change='<button type="button" aria-controls="ed-pictures" aria-pressed="false" class="change-view textlink inline"><span>'+plan.near+'</span><i aria-hidden="true">↕</i></button>';
   const leadArt=()=>photo(lead.id,'principal');
-  const partner=()=>photo(plan.duo.find(id=>id!==lead.id),'partner');
+  const partner=()=>{
+    const match=ed.key==='cats-in-the-studio'&&['look-836','look-837','look-838','look-842','look-846'].includes(lead.id)
+      ?'look-860':plan.duo.find(id=>id!==lead.id);
+    return photo(match,'partner');
+  };
   function plates(alt){
     return plan.plates.map(t=>{
       const [id,label,,,width,other]=t;
@@ -6614,52 +7154,98 @@ $('#top').onclick = () => window.scrollTo({top:0,behavior:motion.matches?'instan
 
 
 
-let paintPending=false;
 const lim=x=>Math.max(0,Math.min(1,x));
 function portion(a,b,t){const u=lim((t-a)/(b-a));return u*u*(3-2*u)}
+// The browser owns scrolling. Sample its position once, then move only the picture layers.
+const shortScreen=matchMedia('(max-height:510px) and (orientation:landscape)');
+const galleryPhone=matchMedia('(max-width:760px),(max-aspect-ratio:17/20)');
+const flow={frame:0,geometry:null,previous:0,input:0,p:0,trail:[],
+  leaf:0,lv:0,lastLeaf:-1,lastY:0,observer:null};
+// Finite smoothing of wheel increments. No snapping, extra travel or accumulating velocity.
+function sampleCover(raw,now,reset){
+ const q=flow.trail,step=raw-flow.input;
+ if(reset){q.length=0;flow.p=flow.input=raw;return false}
+ if(step){
+   if(q.length&&step*q[q.length-1].delta<0)q.length=0;
+   q.push({delta:q.length?step:raw-flow.p,start:now-8});
+   flow.input=raw;
+ }
+ const span=144;
+ while(q.length&&now-q[0].start>=span)q.shift();
+ let p=raw;
+ for(const item of q)p-=item.delta*(1-portion(0,span,now-item.start));
+ flow.p=lim(p);
+ return q.length>0;
+}
+function resetFlow(){
+  if(flow.frame)cancelAnimationFrame(flow.frame);
+  if(flow.observer)flow.observer.disconnect();
+  flow.observer=null;flow.geometry=null;flow.frame=flow.previous=0;
+}
+function scheduleFlow(){
+ if(!flow.frame)flow.frame=requestAnimationFrame(runFlow);
+}
+function resizeFlow(){flow.geometry=null;scheduleFlow()}
+function readFlow(){
+ const box=hero.getBoundingClientRect(),scene=homeFeature.getBoundingClientRect();
+ const H=hero.firstElementChild.offsetHeight,L=homeFeature.firstElementChild.offsetHeight,top=scrollY;
+ flow.geometry={W:box.width,H,L,heroY:box.top+top,heroLen:Math.max(1,box.height-H),
+    leafY:scene.top+top,leafLen:Math.max(1,scene.height-L),phone:galleryPhone.matches,
+    reduced:motion.matches||shortScreen.matches,bar:mast.offsetHeight};
+ if(flow.observer||!window.ResizeObserver)return;
+ let first=true;
+ flow.observer=new ResizeObserver(()=>{if(first){first=false;return}resizeFlow()});
+ for(const el of [hero,hero.firstElementChild,saying,homeFeature,homeFeature.firstElementChild])flow.observer.observe(el);
+}
+// Closed-form critically damped tracking with a travel limit. Works at both 60 and 120 Hz.
+function follow(axis,velocity,target,dt,rate,limit){
+ let x=flow[axis],v=flow[velocity];
+ const error=x-target;
+ if(Math.abs(error)<.000018&&Math.abs(v)<.002){flow[axis]=target;flow[velocity]=0;return false}
+ const e=Math.max(-limit,Math.min(limit,error));
+ if(v*error>0)v*=.21;
+ const decay=Math.exp(-rate*dt),b=(v+rate*e)*dt;
+ const step=(e+b)*decay-e;
+ if(Math.abs(step)>=Math.abs(error)){flow[axis]=target;flow[velocity]=0;return false}
+ flow[axis]=x+step;flow[velocity]=(v-rate*b)*decay;
+ return true;
+}
 function scrollArt(){
-  paintPending=false;
-  if(!hero||!homeFeature)return;
-  const box=hero.getBoundingClientRect(), scene=homeFeature.getBoundingClientRect();
-  const W=box.width,H=hero.firstElementChild.offsetHeight;
-  const L=homeFeature.firstElementChild.offsetHeight;
-  const phone=matchMedia("(max-width:760px),(max-aspect-ratio:17/20)").matches, reduced=motion.matches || matchMedia("(max-height:510px) and (orientation:landscape)").matches;
-  const fraction=(r,h)=>lim(-r.top/Math.max(1,r.height-h));
-  const p=reduced?1:fraction(box,H), t=reduced?1:fraction(scene,L);
-  const imgs=hero.querySelector('.exposure');
-
+ if(!hero||!homeFeature)return;
+ if(flow.frame)cancelAnimationFrame(flow.frame);
+ flow.geometry=null;flow.frame=0;runFlow(performance.now());
+}
+function runFlow(now){
+ flow.frame=0;
+ if(!hero||!homeFeature){placeMast();return}
+ const fresh=!flow.geometry;
+ if(fresh)readFlow();
+ const g=flow.geometry,y=scrollY;
+ const {W,H,L,phone,reduced}=g;
+ const raw=reduced?1:lim((y-g.heroY)/g.heroLen);
+ const leaf=reduced?1:lim((y-g.leafY)/g.leafLen);
+ const dt=flow.previous?Math.min(.020,Math.max(.001,(now-flow.previous)/1000)):1/90;
+ const onStage=y<g.heroY+g.heroLen+H&&y+innerHeight>g.heroY;
+ const skip=fresh||reduced||!onStage||document.hidden||(y===0&&flow.lastY>H*1.72);
+ let running=sampleCover(raw,now,skip);
+ if(fresh||reduced||y<g.leafY-L||y>g.leafY+g.leafLen+L||Math.abs(y-flow.lastY)>L*1.72){
+   flow.leaf=leaf;flow.lv=0;
+ }else if(leaf!==flow.leaf||flow.lv!==0){
+   running=follow('leaf','lv',leaf,dt,40,.23)||running;
+ }
+ flow.lastY=y;
+ flow.previous=running?now:0;
+ placeMast(g,y);
+ paintPear(W,H,phone,reduced,flow.p,fresh,onStage&&!reduced);
+ if(fresh||flow.leaf!==flow.lastLeaf){
+   paintLeaf(W,L,phone,flow.leaf);
+   flow.lastLeaf=flow.leaf;
+ }
+ if(running)scheduleFlow();
+}
+function paintLeaf(W,L,phone,t){
   const px=(a,b,m)=> (a+(b-a)*m).toFixed(2)+'px';
   const put=(node,values)=>{for(const [key,val] of Object.entries(values)){const token=typeof val==='number'?val.toFixed(4):val;if(node.style.getPropertyValue('--'+key)!==token) node.style.setProperty('--'+key,token)}};
-  const open=portion(.04,.94,p), free=portion(.19,.99,p), exit=portion(0,.44,p);
-  const start=phone?Math.min(W,H*.567):Math.min(W*.435,H*.596);
-  const end=phone?Math.min(W*.593,H*.296):Math.min(W*.333,H*.589);
-  const second=phone?Math.min(W*.552,H*.283):Math.min(W*.287,H*.515);
-  const startY=phone?Math.max((H-start*4/3)*.46,56):Math.max((H-start*4/3)*.515,Math.min(70,H*.107));
-  const startX=(W-start)*.5;
-  const endX=phone?Math.max(0,(W*.594-end)/2):W*.042,endY=phone?H*.092:(H-end*4/3)*.42;
-  const end2X=phone?W*.723-second*.5:W*.949-second,end2Y=phone?H*.505:(H-second*4/3)*.675;
-
-  const slot=Number(hero.dataset.slot||0), printBottom=[.562,.673,.369][slot];
-  const typeHeight=phone?W*.16:Math.min((W-start)*.228,H*.273,start*.477);
-  const baseline=startY+start*4/3*(slot===2?.823:printBottom+.051)+(slot===2?0:typeHeight*.46);
-  put(hero,{startW:start+"px",typeSize:typeHeight+"px",heroW:px(start,end,open),heroX:px(startX,endX,open),heroY:px(startY,endY,open),
-    secondW:px(start*.94,second,free),secondX:px((W-start*.94)*.5,end2X,free),secondY:px(startY+start*.055,end2Y,free),
-    showPair:portion(.28,.92,p),leadOut:1-portion(.07,.393,p),exit,open,
-    baseline:px(baseline,baseline+H*.09,exit),titleIn:portion(.49,.96,p),
-    hinge:portion(.49,.94,p),peek:portion(.1,.35,p)});
-  const opened=p>.79;
-  hero.classList.toggle('opened',opened);
-  if(imgs){
-    const mate=imgs.querySelector('.mate'),title=hero.querySelector('.fold-type');
-    if(mate.inert===opened)mate.inert=!opened;
-    if(title.inert===opened)title.inert=!opened;
-  }
-  const action=hero.querySelector('.unfold');
-  const cue=opened?'向下看':'展开';
-  if(action.querySelector('span').textContent!==cue){
-    action.querySelector('span').textContent=cue;
-    action.setAttribute('aria-label',opened?'向下看品牌故事':'展开这一组照片');
-  }
   const expand=portion(.025,.51,t), settle=portion(.565,.94,t);
   const w0=phone?Math.min(W*.495,L*.338):Math.min(W*.19,L*.39);
   const h0=w0*4/3;
@@ -6681,9 +7267,12 @@ function scrollArt(){
   if(lens.getAttribute('aria-label')!==label)lens.setAttribute('aria-label',label);
 
 }
-window.addEventListener('scroll',()=>{if(hero&&!paintPending){paintPending=true;requestAnimationFrame(scrollArt)}},{passive:true});
-window.addEventListener('resize',scrollArt);
-motion.addEventListener('change',scrollArt);
+window.addEventListener('scroll',scheduleFlow,{passive:true});
+window.addEventListener('resize',resizeFlow);
+window.addEventListener('pageshow',resizeFlow);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resizeFlow()});
+motion.addEventListener('change',resizeFlow);
+if(document.fonts)document.fonts.ready.then(resizeFlow);
 function revealOnScroll() {
   if (motion.matches || hero) return;
   enterWatch = new IntersectionObserver(entries => {
@@ -6703,17 +7292,15 @@ menu.querySelector('.cross').onclick=()=>menu.close();
 menu.onclose=()=>burger.setAttribute('aria-expanded','false');
 matchMedia('(min-width: 761px)').addEventListener('change',e=>{if(e.matches) menu.close()});
 let lastY=0;
-function placeMast() {
-  const top=Math.max(0,scrollY), offset=mast.offsetHeight;
-  const dark=!!hero&&top<hero.offsetHeight-offset;
+function placeMast(g=flow.geometry,top=Math.max(0,scrollY)) {
+  const offset=g?.bar||mast.offsetHeight;
+  const dark=!!hero&&top<(g?g.heroY+g.heroLen+g.H:hero.offsetHeight)-offset;
   mast.classList.toggle('over-hero',dark);
   mast.classList.toggle('compact',top>offset);
   if(top<offset || top<lastY-3)mast.classList.remove('away');
   else if(top>lastY+3&&top>offset*1.4)mast.classList.add('away');
   lastY=top;
 }
-window.addEventListener('scroll',placeMast,{passive:true});
-window.addEventListener('resize',placeMast);
 
 let lastPortfolioPage='';
 function recordPortfolioVisit(album){
@@ -6778,6 +7365,7 @@ function render(origin) {
   const draw = () => {
     if (box.open) hideViewer();
     if(menu.open) menu.close();
+    outfitDrift.unbind();leavePrints();leavePrints=()=>{};
     leaveReels();leaveReels=()=>{};
     mast.classList.remove("bright","away","compact");
     hero = saying = homeFeature = null;
@@ -6796,11 +7384,14 @@ function render(origin) {
     else if (screen.startsWith('#wear')) wearPage(params.get('wear'));
     else homepage();
     savedStatus();
-    const heading = ed?title(ed):screen.startsWith('#wear')?'穿搭手记':({'#about':'关于尘思羽','#saved':'我的收藏'})[screen];
+    const heading = ed?title(ed):screen.startsWith('#wear')?'穿搭手记':({'#about':'关于品牌','#saved':'我的收藏'})[screen];
     document.title=(heading?heading+' · ':'')+'一件印花T恤 · 尘思羽';
     recordVisiblePage();
     page.focus({preventScroll:true});
-    window.scrollTo(0,state.y ?? (outfit>=0?wallTop(outfit):hash==='#looks'?wallTop():hash==='#editions'?seriesTop():state.startStory?noteOffset():0));
+    const resumePear=hero && Number.isFinite(state.pearP) && !motion.matches && !shortScreen.matches;
+    const resumeY=resumePear?hero.getBoundingClientRect().top+scrollY+
+        lim(state.pearP)*(hero.offsetHeight-hero.firstElementChild.offsetHeight):state.y;
+    window.scrollTo(0,resumeY ?? (outfit>=0?wallTop(outfit):hash==='#looks'?wallTop():hash==='#editions'?seriesTop():state.startStory?noteOffset():0));
     outfitDrift.bind();
     if(outfit>=0)displayOutfit(outfit);
     lastY=scrollY; placeMast();
@@ -6836,7 +7427,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if(menu.open)menu.close();
   if(a.classList.contains('outfit-plate')){
-    history.replaceState({...history.state,y:scrollY,coverNumber,noteIndex},'',location.href);
+    history.replaceState({...history.state,pearP:null,y:scrollY,coverNumber,noteIndex},'',location.href);
     moveTo(a.hash,{outfitOverlay:true,coverNumber,noteIndex,y:scrollY});return;
   }
   if(a.closest('#lightbox') && wallIndex>=0){
@@ -6848,7 +7439,7 @@ document.addEventListener('click', event => {
   }
   if(a.hash==='#editions' && rendered==='#home'){
     if(locationKey()!=='#editions'){
-      history.replaceState({...history.state,y:scrollY,coverNumber,isListing,noteIndex,topic},'',location.href);
+      history.replaceState({...history.state,pearP:null,y:scrollY,coverNumber,isListing,noteIndex,topic},'',location.href);
       history.pushState({coverNumber,isListing,noteIndex,topic,wholePrint:history.state?.wholePrint},'',a.hash);
     }
     if(a.closest('.outfit-head') && topic!=='全部') $('#editions .filters button').click();
@@ -6868,19 +7459,20 @@ document.addEventListener('click', event => {
   }
   const seriesCover=a.closest('#editions .cover-link');
   const imageLink = event.target.closest('[data-id]') || a;
-  const image = a.classList.contains('press-photo') ? null : a.closest('.frontispiece')&&!a.classList.contains('fold-image') ? $('.exposure .lead img') : imageLink.querySelector('img:not(.prior-look)');
+  const image = a.classList.contains('press-photo') ? null : a.closest('.pear-stage') ? $('.pear-stack .look-leaf[data-id="'+imageLink.dataset.id+'"] img') : imageLink.querySelector('img:not(.prior-look)');
   const lead = imageLink.dataset.id;
   const origin = !image || !lead ? undefined :
-    (seriesCover?'#editions .cover-link':a.closest('.frontispiece')?'.exposure .fold-image':a.closest('.note-side')?'.note-side a':'a') + '[data-id="' + lead + '"] img';
+    (seriesCover?'#editions .cover-link':a.closest('.pear-stage')?'.pear-stack .look-leaf':a.closest('.note-side')?'.note-side a':'a') + '[data-id="' + lead + '"] img';
   const from=seriesCover?'#editions':locationKey()==='#editions'?'#home':locationKey();
-  history.replaceState({...history.state,y:scrollY,coverNumber,isListing,noteIndex,topic,dense},'',location.href);
+  const pearP=a.closest('.pear-stage')&&!flow.geometry?.reduced?flow.p:null;
+  history.replaceState({...history.state,y:scrollY,pearP,coverNumber,isListing,noteIndex,topic,dense},'',location.href);
   const startStory=!!a.closest('.note-copy')&&a.hash.startsWith('#wear=');
   history.pushState({from,lead,origin,startStory},'',a.hash);
   render(image);
 });
 window.addEventListener('popstate',() => {
   const state=history.state || {};
-  coverNumber = (state.coverNumber || 0) % pairs.length;
+  coverNumber = (state.coverNumber || 0) % pearSet.length;
   isListing = !!state.isListing;
   noteIndex=state.noteIndex??0;
   if(typeof state.dense==='boolean')dense=state.dense;
@@ -6891,13 +7483,14 @@ if(locationKey()==='#editions'||locationKey()==='#looks'||locationKey().startsWi
 
   history.replaceState({...history.state,y:null},'',location.href);
 }
-if(locationKey()==='#home') history.replaceState({...history.state,y:0,coverNumber:0,noteIndex:0,wholePrint:false},'',location.href);
+if(locationKey()==='#home') history.replaceState({...history.state,pearP:null,y:0,coverNumber:0,noteIndex:0,wholePrint:false},'',location.href);
 render();
 
 
 
 function showMovement(){
  if(!hero||motion.matches||!new URLSearchParams(location.search).has('motion')||hero.offsetHeight<=hero.firstElementChild.offsetHeight)return;
+ const coverTour=new URLSearchParams(location.search).get('motion')==='cover';
  const looksOnly=new URLSearchParams(location.search).get('motion')==='looks';
  if(looksOnly&&location.hash!=='#looks')return;
  const makeLookTour=()=>{
@@ -6924,24 +7517,30 @@ function showMovement(){
  if(looksOnly)window.addEventListener('resize',()=>{if(!startAt||performance.now()-startAt<760){lookTour=makeLookTour();outfitDrift.reset()}else stop()},options);
  motion.addEventListener('change',stop,options);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()},options);
- const bounds=node=>node.getBoundingClientRect().top+scrollY;
+ let metrics,finish,marks;
  function play(time){
    if(!hero||stopper.signal.aborted||!hero.isConnected){stop();return}
    if(!startAt)startAt=time;
    const tick=time-startAt;
-   const open=hero.offsetHeight-hero.firstElementChild.offsetHeight, intro=bounds(saying), story=bounds(homeFeature);
-   const unfold=homeFeature.offsetHeight-homeFeature.firstElementChild.offsetHeight;
-   const marks=lookTour||[[0,0],[1270,0],[3700,open],[5070,open],[6580,intro],[7770,intro],[9120,story],[10300,story],[12300,story+unfold*.53],[13000,story+unfold*.53],[14750,story+unfold]];
+   if(!flow.geometry){raf=requestAnimationFrame(play);return}
+   const g=flow.geometry;
+   if(metrics!==g){
+     metrics=g;
+     const open=g.heroLen, intro=g.heroY+open+g.H, story=g.leafY, unfold=g.leafLen;
+     finish=coverTour?open:lookTour?lookTour[0][1]:story+unfold;
+     marks=coverTour?[[0,0],[750,0],[16950,open],[17600,open]]:
+        lookTour||[[0,0],[1270,0],[3700,open],[5070,open],[6580,intro],[7770,intro],[9120,story],[10300,story],[12300,story+unfold*.53],[13000,story+unfold*.53],[14750,story+unfold]];
+   }
    for(let n=1;n<marks.length;n++){
      const [at,to]=marks[n];
      if(tick>at)continue;
      const [was,from]=marks[n-1];
-     const pos=from+(to-from)*portion(was,at,tick);
-     if(Math.abs(scrollY-pos)>.48){window.scrollTo({top:pos,behavior:'instant'});scrollArt()}
+     const pos=from+(to-from)*(coverTour?glide(was,at,tick,.045):portion(was,at,tick));
+     if(Math.abs(scrollY-pos)>.48)window.scrollTo({top:pos,behavior:'instant'});
      raf=requestAnimationFrame(play);
      return;
    }
-   window.scrollTo({top:lookTour?lookTour[0][1]:story+unfold,behavior:'instant'});stop();
+   window.scrollTo({top:finish,behavior:'instant'});stop();
  }
  raf=requestAnimationFrame(play);
 }
